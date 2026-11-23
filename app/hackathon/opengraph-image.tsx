@@ -12,7 +12,7 @@ export default function Image() {
     subtitle: "With cardano-init and ContractsLibrary.",
     facts: [
       `${formatUsd(HACKATHON.prizePool)} in prizes`,
-      HACKATHON.dateConfirmed ? HACKATHON.date : "Late November",
+      HACKATHON.date,
       "Free entry",
     ],
   });

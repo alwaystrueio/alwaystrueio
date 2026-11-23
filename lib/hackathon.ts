@@ -10,12 +10,12 @@
 export const SIGNUP_URL: string | null = null;
 
 export const HACKATHON = {
-  name: "alwaystrue Hackathon",
+  name: "Cardano DevX Hackathon",
   edition: "2026",
-  /** Shown wherever the date appears until it is confirmed. */
-  date: "30 November 2026",
-  shortDate: "30 Nov",
-  dateConfirmed: false,
+  /** The Hackathon Period, as set by the official rules. */
+  date: "10–14 December 2026",
+  shortDate: "10 Dec",
+  dateConfirmed: true,
   format: "Online",
   sponsor: "IOG",
   prizePool: 20_000,
@@ -68,91 +68,109 @@ export const IDEAS = [
   "Payments and escrow",
 ] as const;
 
+/**
+ * Dates and times follow the official rules (/terms-hackathon), which take
+ * precedence over anything on this page. All times are UTC.
+ */
 export const SCHEDULE = [
   {
-    when: "November",
-    name: "Registration opens",
-    summary: "Sign up alone or as a team. You can register right up to kickoff.",
-    interview: false,
-  },
-  {
-    when: HACKATHON.shortDate,
-    name: "Kickoff and first interview",
+    when: "10 Dec · 00:00",
+    name: "Hackathon opens",
     summary:
-      "Opening session online. Each team then has a short call with the judges about what they plan to build and why. It counts toward the final score.",
-    interview: true,
+      "The Hackathon Period starts. Register, every team member individually, fill in the form alwaystrue shares, and start building with cardano-init and ContractsLibrary.",
+    tag: null,
   },
   {
-    when: "TBC",
-    name: "Build",
+    when: "10–13 Dec",
+    name: "Build and interview",
     summary:
-      "Work through the Developer Portal onboarding, scaffold with cardano-init, and build on ContractsLibrary, with mentors on hand.",
-    interview: false,
+      "Build your project on the toolkit. At least one member of each team has a recorded interview with alwaystrue, during or after the hackathon.",
+    tag: "Recorded interview",
   },
   {
-    when: "TBC",
-    name: "Submission and final interview",
+    when: "13 Dec · 18:00",
+    name: "Submission deadline",
     summary:
-      "Submit a public repository, a short demo video and a README. Then walk the judges through what you built, what changed and what you learned.",
-    interview: true,
+      "Submit a public GitHub repository to contact@alwaystrue.io, with the team members and an overview of the project in the README. Changes after the deadline are not considered.",
+    tag: null,
   },
   {
-    when: "TBC",
-    name: "Winners announced",
-    summary: "Judges review every submission and the winners are announced live.",
-    interview: false,
+    when: "14 Dec",
+    name: "Shortlist presentations",
+    summary:
+      "Shortlisted teams present their project on a live video call. Details are sent to shortlisted teams in advance.",
+    tag: "Live call",
+  },
+  {
+    when: "By 18 Dec · 18:00",
+    name: "Winners notified",
+    summary:
+      "Winners are contacted through the details they registered with, and have until 00:00 on 23 December to complete verification and claim their prize.",
+    tag: null,
   },
 ] as const;
 
+/** The judging criteria, in the order the official rules list them. */
 export const CRITERIA = [
   {
-    name: "Correctness",
-    description: "Does it do what it claims, including when someone tries to break it?",
+    name: "Technical execution",
+    description: "Architecture, code quality and engineering.",
   },
   {
-    name: "Use of the toolkit",
+    name: "Innovation",
+    description: "How new the idea is, and how well it applies in the real world.",
+  },
+  {
+    name: "Completion",
+    description: "Is the project complete?",
+  },
+  {
+    name: "Security",
+    description: "Is the protocol secure?",
+  },
+  {
+    name: "Tools",
     description:
-      "How well the project builds on cardano-init and ContractsLibrary, rather than around them.",
-  },
-  {
-    name: "DeFi value",
-    description: "Would real users or protocols reach for this after the hackathon?",
-  },
-  {
-    name: "Interviews",
-    description:
-      "The kickoff and final calls: how clearly you reason about your design, and how far you came.",
+      "Does the protocol use cardano-init and ContractsLibrary correctly?",
   },
 ] as const;
 
 export const FAQ = [
   {
     q: "Who can take part?",
-    a: "Anyone. Students, independent developers and teams from existing companies are all welcome. You do not need prior Cardano experience: the Developer Portal onboarding is part of the hackathon.",
+    a: "Anyone aged 18 or over, alone or in a team. Students, independent developers and teams from existing companies are all welcome, and you do not need prior Cardano experience. Residents and citizens of Singapore, people in sanctioned jurisdictions, and employees of IOG and alwaystrue and their families cannot enter. The official rules have the full eligibility terms.",
   },
   {
     q: "Where does it happen?",
-    a: "Online. Kickoff, mentoring, interviews and the final announcement all run remotely, so you can take part from anywhere.",
+    a: "Online. Building, interviews and presentations all happen remotely.",
+  },
+  {
+    q: "What do I submit?",
+    a: "A public GitHub repository, sent to contact@alwaystrue.io before 18:00 UTC on 13 December. Its README must list the team members and give an overview of the project. Changes made after the deadline are not considered.",
   },
   {
     q: "What are the interviews?",
-    a: "Two short video calls with the judges, one at kickoff and one after you submit. They are part of the judging, and they are conversations, not exams: we want to hear how you think.",
+    a: "At least one member of each team has a recorded interview with alwaystrue, during or after the hackathon. It is a conversation about what you are building, not an exam. Shortlisted teams also present their project on a live video call on 14 December.",
   },
   {
     q: "Do I have to use cardano-init and ContractsLibrary?",
-    a: "The hackathon is built around them, and how well you use them is one of the judging criteria. You can add any other open-source library you like.",
+    a: "Yes. Projects must be created with cardano-init and ContractsLibrary, and using them correctly is one of the judging criteria. You can bring in other open-source work, but identify it clearly: only new functionality built for the hackathon is judged.",
   },
   {
-    q: "How big can a team be?",
-    a: "Between one and four people. You can sign up alone and find a team at kickoff.",
+    q: "Can I enter as a team?",
+    a: "Yes. Every team member registers individually and fills in the form alwaystrue shares. Each individual or team can submit one entry, and the team decides how to split any prize among its members.",
+  },
+  {
+    q: "How are prizes paid?",
+    a: "Prizes are set in USD and paid in digital currency of IOG's choosing, likely ADA or a Cardano stablecoin. Winners need a Cardano wallet, must complete identity and tax verification by 23 December, and are responsible for their own taxes and fees.",
   },
   {
     q: "Does it cost anything?",
-    a: "No. Participation is free.",
+    a: "No. Entry is free and no purchase is necessary.",
   },
   {
     q: "Who owns what I build?",
-    a: "You do. Submissions must be open source so judges can review them, under a license of your choice.",
+    a: "You do. By submitting, you grant IOG and alwaystrue a licence to use and show your entry for promotional purposes.",
   },
 ] as const;
 

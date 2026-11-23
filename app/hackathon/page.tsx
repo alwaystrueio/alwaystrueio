@@ -16,10 +16,14 @@ import {
   formatUsd,
 } from "@/lib/hackathon";
 import { X_HANDLE } from "@/lib/site";
+import { HACKATHON_TERMS, termsPath } from "@/lib/terms";
 
 const PRIZE_POOL = formatUsd(HACKATHON.prizePool);
+const RULES_HREF = termsPath(HACKATHON_TERMS);
+const INLINE_LINK =
+  "border-b border-line-bright pb-px text-bone transition-colors hover:border-brand hover:text-brand";
 const TITLE = `${HACKATHON.name} — Build DeFi on Cardano, ${PRIZE_POOL} in prizes`;
-const DESCRIPTION = `An online hackathon to build DeFi dApps and protocols on Cardano with cardano-init and ContractsLibrary. Run by alwaystrue, sponsored by ${HACKATHON.sponsor}. ${PRIZE_POOL} in prizes.`;
+const DESCRIPTION = `An online hackathon, ${HACKATHON.date}, to build DeFi dApps and protocols on Cardano with cardano-init and ContractsLibrary. Run by alwaystrue, sponsored by ${HACKATHON.sponsor}. ${PRIZE_POOL} in prizes.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -48,6 +52,7 @@ const UPDATES_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent(
 const TICKER = [
   `${PRIZE_POOL} in prizes`,
   "Build DeFi on Cardano",
+  HACKATHON.date,
   HACKATHON.format,
   "Sponsored by IOG",
   "cardano-init",
@@ -124,7 +129,7 @@ function Hero() {
         <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line lg:mt-20 lg:grid-cols-4">
           <Stat label="Prize pool" value={PRIZE_POOL} accent />
           <Stat
-            label="Kickoff"
+            label="Starts"
             value={HACKATHON.shortDate}
             note={HACKATHON.dateConfirmed ? undefined : "TBC"}
           />
@@ -405,15 +410,13 @@ function Schedule() {
           <div>
             <p className="label mb-6 !text-teal">How it runs</p>
             <h2 className="font-display text-display-sm text-bone md:text-display-md">
-              Two conversations, one build.
+              Four days, one build.
             </h2>
           </div>
           <p className="max-w-measure text-lg leading-relaxed text-muted">
-            Every team talks with the judges at the start and at the end. Both
-            interviews count toward your score.
-            {HACKATHON.dateConfirmed
-              ? null
-              : " Dates are provisional; register to hear when they are confirmed."}
+            The Hackathon Period runs from 00:00 on 10 December to 00:00 on 14
+            December. Every team records an interview with alwaystrue, and
+            shortlisted teams present live. All times are UTC.
           </p>
         </div>
 
@@ -422,16 +425,16 @@ function Schedule() {
             <li key={step.name} className="relative pb-10 last:pb-0">
               <span
                 aria-hidden="true"
-                className={`absolute -left-[2.35rem] top-1.5 h-3 w-3 rounded-full border-2 ${step.interview ? "border-brand bg-brand shadow-[0_0_16px_rgba(154,244,123,0.6)]" : "border-line-bright bg-ink"}`}
+                className={`absolute -left-[2.35rem] top-1.5 h-3 w-3 rounded-full border-2 ${step.tag ? "border-brand bg-brand shadow-[0_0_16px_rgba(154,244,123,0.6)]" : "border-line-bright bg-ink"}`}
               />
-              <div className="grid gap-2 md:grid-cols-[8rem_minmax(0,1fr)] md:gap-8">
+              <div className="grid gap-2 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8">
                 <span className="font-mono text-sm text-bone">{step.when}</span>
                 <div>
                   <h3 className="flex flex-wrap items-center gap-3 font-display text-2xl leading-tight text-bone">
                     {step.name}
-                    {step.interview ? (
+                    {step.tag ? (
                       <span className="label border border-[rgba(154,244,123,0.5)] px-2 py-0.5 !text-brand">
-                        Interview · scored
+                        {step.tag}
                       </span>
                     ) : null}
                   </h3>
@@ -454,15 +457,19 @@ function Judging() {
       <div className="mx-auto max-w-[1180px] px-6 py-20 lg:px-10 lg:py-28">
         <p className="label mb-6 !text-teal">Judging</p>
         <h2 className="max-w-[22ch] font-display text-display-sm text-bone md:text-display-md">
-          Judged by people who audit Cardano protocols for a living.
+          What the judges look for.
         </h2>
         <p className="mt-8 max-w-measure text-lg leading-relaxed text-muted">
-          We read the code and try to break it, the way we review a protocol
-          before mainnet. Then we talk to you about it.
+          A panel of one to three judges selected by {HACKATHON.sponsor}{" "}
+          evaluates every eligible entry against five criteria. Only new
+          functionality built for the hackathon is judged.
         </p>
-        <dl className="mt-14 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-14 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {CRITERIA.map((c, i) => (
-            <div key={c.name} className="bg-ink p-6">
+            <div
+              key={c.name}
+              className="bg-ink p-6 last:sm:col-span-2 last:lg:col-span-1"
+            >
               <span className="font-mono text-sm text-teal">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -494,6 +501,13 @@ function Faq() {
               >
                 {EMAIL}
               </a>
+            </p>
+            <p className="mt-4 text-base text-muted">
+              The{" "}
+              <Link href={RULES_HREF} className={INLINE_LINK}>
+                official rules
+              </Link>{" "}
+              govern the hackathon and take precedence over this page.
             </p>
           </div>
           <ul className="border-b border-line">
@@ -555,6 +569,9 @@ function SignUp({
   const link = inverted
     ? "border-[rgba(17,29,37,0.4)] !text-ink hover:border-ink"
     : "border-line-bright !text-bone hover:border-brand hover:!text-brand";
+  const rules = inverted
+    ? "border-[rgba(17,29,37,0.4)] !text-[rgba(17,29,37,0.7)] hover:border-ink hover:!text-ink"
+    : "border-line hover:border-line-bright hover:text-bone";
   return (
     <div className={`flex flex-wrap items-center gap-x-6 gap-y-4 ${className}`}>
       {SIGNUP_URL ? (
@@ -579,6 +596,12 @@ function SignUp({
           </a>
         </>
       )}
+      <Link
+        href={RULES_HREF}
+        className={`label border-b pb-1 transition-colors ${rules}`}
+      >
+        Official rules
+      </Link>
     </div>
   );
 }
