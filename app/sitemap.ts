@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CASE_STUDIES, caseStudyPath } from "@/lib/case-studies";
 import { SITE_URL } from "@/lib/site";
+import { TERMS_DOCUMENTS, termsPath } from "@/lib/terms";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -9,6 +10,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CASE_STUDIES.map((study) => ({
       url: `${SITE_URL}${caseStudyPath(study)}`,
       priority: 0.8,
+    })),
+    ...TERMS_DOCUMENTS.filter((doc) => doc.published).map((doc) => ({
+      url: `${SITE_URL}${termsPath(doc)}`,
+      priority: 0.3,
     })),
   ];
 }
