@@ -7,7 +7,7 @@
  * The external sign-up form (Google Forms, Tally, Typeform...). While this is
  * null the page shows "Registration opens soon" and offers an email update.
  */
-export const SIGNUP_URL: string | null = null;
+export const SIGNUP_URL: string | null = "https://luma.com/nbz5nwo6";
 
 export const HACKATHON = {
   name: "Cardano DevX Hackathon",
