@@ -8,6 +8,7 @@ import type { TermsDocument } from "./types";
 export const BOUNTY_TERMS: TermsDocument = {
   slug: "terms-bounties",
   title: "CARDANO DEVX BOUNTY PROGRAM PARTICIPANT RULES",
+  shortTitle: "Bounty rules",
   summary:
     "The participant rules of the Cardano DevX Bounty Program, sponsored by IOG and operated by alwaystrue and Delta Lab.",
   published: true,

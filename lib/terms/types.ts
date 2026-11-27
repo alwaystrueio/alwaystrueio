@@ -14,6 +14,8 @@ export type TermsDocument = {
   /** Route segment, without a leading slash. */
   slug: string;
   title: string;
+  /** Short name for links, e.g. in the footer. */
+  shortTitle: string;
   /**
    * One sentence for the meta description. Shown as the page lede only when
    * there is no preamble, so it never reads as part of the legal text.

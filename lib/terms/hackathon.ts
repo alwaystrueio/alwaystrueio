@@ -8,6 +8,7 @@ import type { TermsDocument } from "./types";
 export const HACKATHON_TERMS: TermsDocument = {
     slug: "terms-hackathon",
     title: "CARDANO DEVX HACKATHON OFFICIAL RULES",
+    shortTitle: "Hackathon rules",
     summary:
         "The official rules of the Cardano DevX Hackathon, sponsored by IOG and operated by alwaystrue.",
     published: true,

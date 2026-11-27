@@ -1,6 +1,8 @@
 import { EMAIL } from "@/components/site-header";
 import { SocialIcon } from "@/components/social-icons";
+import Link from "next/link";
 import { SOCIAL } from "@/lib/site";
+import { TERMS_DOCUMENTS, termsPath } from "@/lib/terms";
 
 const LINK =
   "label inline-flex items-center gap-2.5 transition-colors hover:text-bone";
@@ -27,6 +29,18 @@ export function SiteFooter() {
             <SocialIcon name="Email" className="size-3.5" />
             Email
           </a>
+        </nav>
+      </div>
+      <div className="rule">
+        <nav
+          aria-label="Legal"
+          className="mx-auto flex max-w-[1180px] flex-wrap gap-x-7 gap-y-3 px-6 py-5 lg:px-10"
+        >
+          {TERMS_DOCUMENTS.filter((doc) => doc.published).map((doc) => (
+            <Link key={doc.slug} href={termsPath(doc)} className={LINK}>
+              {doc.shortTitle}
+            </Link>
+          ))}
         </nav>
       </div>
     </footer>
