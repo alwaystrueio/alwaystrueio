@@ -27,7 +27,7 @@ export const HACKATHON_TERMS: TermsDocument = {
             id: "hackathon-description",
             heading: "HACKATHON DESCRIPTION.",
             blocks: [
-                "The Hackathon is a skills-based competition. It runs from December 10th 12 am, UTC-0 to December 14th 12 am, UTC-0 (the “Hackathon Period”). Entry does not constitute entry into any other promotion, contest or sweepstakes. By participating, each entrant unconditionally accepts and agrees to comply with these Official Rules and the decisions of Sponsor, which are final and binding in all respects.",
+                "The Hackathon is a skills-based competition. It runs from December 10th 12 pm, UTC-0 to December 14th 12 pm, UTC-0 (the “Hackathon Period”). Entry does not constitute entry into any other promotion, contest or sweepstakes. By participating, each entrant unconditionally accepts and agrees to comply with these Official Rules and the decisions of Sponsor, which are final and binding in all respects.",
             ],
         },
         {
@@ -109,7 +109,7 @@ export const HACKATHON_TERMS: TermsDocument = {
             id: "winner-verification-and-notification",
             heading: "WINNER VERIFICATION AND NOTIFICATION.",
             blocks: [
-                "Winners will be notified via the contact details provided at registration on or before December 18th 6 pm, UTC-0 . To claim a prize, each winner must, by December 23th 12 am, UTC-0:",
+                "Winners will be notified via the contact details provided at registration on or before December 18th 6 pm, UTC-0 . To claim a prize, each winner must, by December 23th 12 pm, UTC-0:",
                 {
                     list: [
                         "provide their legal name, physical address and any other identity verification information or documentation requested by Sponsor;",

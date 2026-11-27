@@ -74,7 +74,7 @@ export const IDEAS = [
  */
 export const SCHEDULE = [
   {
-    when: "10 Dec · 00:00",
+    when: "10 Dec · 12:00",
     name: "Hackathon opens",
     summary:
       "The Hackathon Period starts. Register, every team member individually, fill in the form alwaystrue shares, and start building with cardano-init and ContractsLibrary.",
@@ -105,7 +105,7 @@ export const SCHEDULE = [
     when: "By 18 Dec · 18:00",
     name: "Winners notified",
     summary:
-      "Winners are contacted through the details they registered with, and have until 00:00 on 23 December to complete verification and claim their prize.",
+      "Winners are contacted through the details they registered with, and have until 12:00 on 23 December to complete verification and claim their prize.",
     tag: null,
   },
 ] as const;
