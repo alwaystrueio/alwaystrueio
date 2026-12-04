@@ -414,9 +414,9 @@ function Schedule() {
             </h2>
           </div>
           <p className="max-w-measure text-lg leading-relaxed text-muted">
-            The Hackathon Period runs from 12:00 on 10 December to 12:00 on 14
-            December. Every team records an interview with alwaystrue, and
-            shortlisted teams present live. All times are UTC.
+            The Hackathon Period runs from 12:00 on 10 December to 18:00 on 13
+            December, the submission deadline. Every team records an interview with alwaystrue, and
+            shortlisted teams present on a recorded call. All times are UTC.
           </p>
         </div>
 

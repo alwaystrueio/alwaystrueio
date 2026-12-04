@@ -13,7 +13,7 @@ export const HACKATHON = {
   name: "Cardano DevX Hackathon",
   edition: "2026",
   /** The Hackathon Period, as set by the official rules. */
-  date: "10–14 December 2026",
+  date: "10–13 December 2026",
   shortDate: "10 Dec",
   dateConfirmed: true,
   format: "Online",
@@ -96,10 +96,17 @@ export const SCHEDULE = [
   },
   {
     when: "14 Dec",
+    name: "Pre-screening",
+    summary:
+      "The judges review every submission and choose the shortlist. Shortlisted teams are notified with the details of their presentation.",
+    tag: null,
+  },
+  {
+    when: "15 Dec",
     name: "Shortlist presentations",
     summary:
-      "Shortlisted teams present their project on a live video call. Details are sent to shortlisted teams in advance.",
-    tag: "Live call",
+      "Shortlisted teams present their project to the judges on a recorded video call.",
+    tag: "Recorded call",
   },
   {
     when: "By 18 Dec · 18:00",
@@ -150,7 +157,7 @@ export const FAQ = [
   },
   {
     q: "What are the interviews?",
-    a: "At least one member of each team has a recorded interview with alwaystrue, during or after the hackathon. It is a conversation about what you are building, not an exam. Shortlisted teams also present their project on a live video call on 14 December.",
+    a: "At least one member of each team has a recorded interview with alwaystrue, during or after the hackathon. It is a conversation about what you are building, not an exam. Submissions are pre-screened on 14 December, and shortlisted teams then present their project on a recorded video call on 15 December.",
   },
   {
     q: "Do I have to use cardano-init and ContractsLibrary?",

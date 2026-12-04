@@ -28,7 +28,7 @@ export const HACKATHON_TERMS: TermsDocument = {
             id: "hackathon-description",
             heading: "HACKATHON DESCRIPTION.",
             blocks: [
-                "The Hackathon is a skills-based competition. It runs from December 10th 12 pm, UTC-0 to December 14th 12 pm, UTC-0 (the “Hackathon Period”). Entry does not constitute entry into any other promotion, contest or sweepstakes. By participating, each entrant unconditionally accepts and agrees to comply with these Official Rules and the decisions of Sponsor, which are final and binding in all respects.",
+                "The Hackathon is a skills-based competition. It runs from December 10th 12 pm, UTC-0 to December 13th 6 pm, UTC-0 (the “Hackathon Period”). Entry does not constitute entry into any other promotion, contest or sweepstakes. By participating, each entrant unconditionally accepts and agrees to comply with these Official Rules and the decisions of Sponsor, which are final and binding in all respects.",
             ],
         },
         {
@@ -52,7 +52,7 @@ export const HACKATHON_TERMS: TermsDocument = {
                         "All members need to fill up the form shared by AT.",
                     ],
                 },
-                "The “Submission Deadline” is December 13th 6 pm, UTC-0. Entries received after the Submission Deadline will not be considered. Shortlisted entrants will be required to present their project during a live video call on December 14th (the “Submission Presentation”). Further details will be provided to shortlisted entrants in advance. Limit one entry per individual or team. Team entries are permitted; all team members must individually register. The team is solely responsible for allocating any prize among its members.",
+                "The “Submission Deadline” is December 13th 6 pm, UTC-0. Entries received after the Submission Deadline will not be considered. Submissions will be pre-screened on December 14th to select the shortlisted entrants. Shortlisted entrants will be required to present their project during a recorded video call on December 15th (the “Submission Presentation”). Further details will be provided to shortlisted entrants in advance. Limit one entry per individual or team. Team entries are permitted; all team members must individually register. The team is solely responsible for allocating any prize among its members.",
             ],
         },
         {
