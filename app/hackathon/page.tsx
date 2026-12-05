@@ -415,8 +415,9 @@ function Schedule() {
           </div>
           <p className="max-w-measure text-lg leading-relaxed text-muted">
             The Hackathon Period runs from 12:00 on 10 December to 18:00 on 13
-            December, the submission deadline. Every team records an interview with alwaystrue, and
-            shortlisted teams present on a recorded call. All times are UTC.
+            December, the submission deadline. Teams submit through two Google Forms, every team
+            records an interview with alwaystrue, and only shortlisted teams present on a recorded
+            call. All times are UTC.
           </p>
         </div>
 
@@ -441,6 +442,22 @@ function Schedule() {
                   <p className="mt-3 max-w-measure text-base leading-relaxed text-muted">
                     {step.summary}
                   </p>
+                  {step.form ? (
+                    step.form.href ? (
+                      <a
+                        href={step.form.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="label mt-4 inline-block border-b border-line-bright pb-1 !text-bone transition-colors hover:border-brand hover:!text-brand"
+                      >
+                        {step.form.label} →
+                      </a>
+                    ) : (
+                      <p className="label mt-4 !text-muted">
+                        {step.form.label}: link posted here when it opens
+                      </p>
+                    )
+                  ) : null}
                 </div>
               </div>
             </li>
