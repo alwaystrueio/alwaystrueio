@@ -12,7 +12,7 @@ export const HACKATHON_TERMS: TermsDocument = {
     summary:
         "The official rules of the Cardano DevX Hackathon, sponsored by IOG and operated by alwaystrue.",
     published: true,
-    updated: "2026-12-05",
+    updated: "2026-12-07",
     preamble: [
         "NO PURCHASE NECESSARY. A PURCHASE WILL NOT IMPROVE YOUR CHANCE OF WINNING.",
         "PLEASE READ THESE OFFICIAL RULES CAREFULLY BEFORE ENTERING. By entering or otherwise participating in the Hackathon, you agree to these Cardano DevX Hackathon Official Rules (“Official Rules”), which form a binding contract between you and Sponsor. These rules include grants of rights and indemnities to Sponsor, a class action waiver and a limitation of your remedies. Void where prohibited or restricted by law.",
@@ -36,7 +36,7 @@ export const HACKATHON_TERMS: TermsDocument = {
             id: "eligibility",
             heading: "ELIGIBILITY.",
             blocks: [
-                "The Hackathon is open to individuals who are 18 years of age or older as of the date of entry. The following are NOT eligible to participate or receive a prize: (a) individuals or entities located in, or holding a digital wallet that has transacted in, any jurisdiction subject to sanctions administered or enforced by the U.S. Department of Treasury’s Office of Foreign Assets Control, the United Nations Security Council, the European Union, His Majesty’s Treasury’s Office of Financial Sanctions Implementation or any other applicable sanctions authority; (b) residents or citizens of Singapore; (c) officers, directors and employees of IOG, its parent, subsidiaries, affiliates, advertising and promotion agencies, and AT in its capacity as program operator (the “Promotion Entities”) and each of their immediate family members and/or people living in the same household (“Affiliated Persons”); and (d) individuals participating in the Hackathon in a privileged role (e.g., as a judge, volunteer or administrator).",
+                "The Hackathon is open to individuals who are 18 years of age or older as of the date of entry. The following are NOT eligible to participate or receive a prize: (a) individuals or entities located in, or holding a digital wallet that has transacted in, any jurisdiction subject to sanctions administered or enforced by the U.S. Department of Treasury’s Office of Foreign Assets Control, the United Nations Security Council, the European Union, His Majesty’s Treasury’s Office of Financial Sanctions Implementation or any other applicable sanctions authority; (b) residents or citizens of Singapore; (c) officers, directors and employees of IOG, its parent, subsidiaries, affiliates, advertising and promotion agencies, and AT in its capacity as program operator (the “Promotion Entities”) and each of their immediate family members and/or people living in the same household (“Affiliated Persons”); (d) individuals participating in the Hackathon in a privileged role (e.g., as a judge, volunteer or administrator); and (e) individuals who have previously won a prize in any Cardano-based hackathon.",
             ],
         },
         {
@@ -46,6 +46,7 @@ export const HACKATHON_TERMS: TermsDocument = {
                 "During the Hackathon Period, eligible participants must register at https://alwaystrue.io/hackathon and submit a project using the designated Cardano developer tooling specified by AT. Full submission instructions, required tooling, format and deadlines are available at the registration page. Each submission must:",
                 {
                     list: [
+                        "Be a new project started during the Hackathon Period. Projects started before the Hackathon Period are not accepted, including when their code is moved into a new repository.",
                         "Be developed in a public GitHub repository created after the start of the Hackathon Period, December 10th 12 pm, UTC-0, and kept public from its creation.",
                         "Be registered through the kickoff form linked at https://alwaystrue.io/hackathon between December 10th 12 pm, UTC-0 and December 10th 11:59 pm, UTC-0, stating the team name, the name and email address of every team member, and the URL of the public GitHub repository.",
                         "Be submitted through the final submission form linked at https://alwaystrue.io/hackathon before the Submission Deadline, stating the repository URL, the final commit SHA and, optionally, the URL of a hosted frontend. Only the stated commit is judged; all changes after the Submission Deadline will not be taken into consideration.",
