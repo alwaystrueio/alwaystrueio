@@ -76,11 +76,31 @@ export const IDEAS = [
 ] as const;
 
 /**
+ * The two phases the schedule is split into, so teams know what to work on
+ * when: code during the Hacking Phase, the business case during the Business
+ * Phase.
+ */
+export const PHASES = {
+  hacking: {
+    name: "Hacking Phase",
+    when: "10–13 Dec",
+    summary: "Build the project. Code only: no pitches yet.",
+  },
+  business: {
+    name: "Business Phase",
+    when: "14–15 Dec",
+    summary:
+      "Turn the project into a business: prepare the pitch, and show that it can be profitable.",
+  },
+} as const;
+
+/**
  * Dates and times follow the official rules (/terms-hackathon), which take
  * precedence over anything on this page. All times are UTC.
  */
 export const SCHEDULE = [
   {
+    phase: "hacking",
     when: "10 Dec · 12:00",
     name: "Hackathon opens",
     summary:
@@ -89,6 +109,7 @@ export const SCHEDULE = [
     form: null,
   },
   {
+    phase: "hacking",
     when: "10 Dec",
     name: "Kickoff form",
     summary:
@@ -97,14 +118,16 @@ export const SCHEDULE = [
     form: { label: "Kickoff form", href: KICKOFF_FORM_URL },
   },
   {
+    phase: "hacking",
     when: "10–13 Dec",
-    name: "Build and interview",
+    name: "Build",
     summary:
-      "Build your project on the toolkit. At least one member of each team has a recorded interview with alwaystrue, during or after the hackathon.",
-    tag: "Recorded interview",
+      "Build your project on the toolkit: validators on preprod, tests and a frontend. This phase is for code only.",
+    tag: null,
     form: null,
   },
   {
+    phase: "hacking",
     when: "13 Dec · 18:00",
     name: "Submission deadline",
     summary:
@@ -113,22 +136,25 @@ export const SCHEDULE = [
     form: { label: "Final form", href: FINAL_FORM_URL },
   },
   {
+    phase: "business",
     when: "14 Dec",
-    name: "Pre-screening",
+    name: "Pitch preparation",
     summary:
-      "The judges review every submission and choose the shortlist. Shortlisted teams are notified with the details of their presentation.",
+      "Every team prepares a pitch for its project that shows its possible profitability. Meanwhile the judges pre-screen the submissions and choose the shortlist.",
     tag: null,
     form: null,
   },
   {
+    phase: "business",
     when: "15 Dec",
     name: "Shortlist presentations",
     summary:
-      "Only shortlisted teams present: their project, to the judges, on a recorded video call.",
+      "Only the teams we ask present their project and pitch to the judges, on a recorded video call of about 20 minutes. Every other team uploads its pitch as a PDF to its repository by 18:00, for a chance to win support from key ecosystem players to build it for real.",
     tag: "Recorded call",
     form: null,
   },
   {
+    phase: null,
     when: "By 18 Dec · 18:00",
     name: "Winners notified",
     summary:
@@ -170,7 +196,7 @@ export const FAQ = [
   },
   {
     q: "Where does it happen?",
-    a: "Online. Building, interviews and presentations all happen remotely.",
+    a: "Online. Building, pitches and presentations all happen remotely.",
   },
   {
     q: "What do I submit?",
@@ -185,8 +211,8 @@ export const FAQ = [
     a: "Write for people, not for tools. Any attempt to manipulate automated or human review, such as instructions aimed at automated reviewers, disqualifies the entry.",
   },
   {
-    q: "What are the interviews?",
-    a: "At least one member of each team has a recorded interview with alwaystrue, during or after the hackathon. It is a conversation about what you are building, not an exam. Submissions are pre-screened on 14 December, and only shortlisted teams then present their project on a recorded video call on 15 December.",
+    q: "What happens after the code is submitted?",
+    a: "The Business Phase, on 14 and 15 December. On 14 December every team prepares a pitch showing its project’s possible profitability, while the judges pre-screen the submissions. On 15 December the teams we ask present their project and pitch to the judges, on a recorded video call of about 20 minutes; every other team uploads its pitch as a PDF to its repository by 18:00 UTC and can win support from key ecosystem players to build the project for real.",
   },
   {
     q: "Do I have to use cardano-init and ContractsLibrary?",

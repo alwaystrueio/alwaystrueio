@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CrtHero, GlitchText } from "@/components/crt-hero";
 import { SiteHeader, EMAIL } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { DemeterLogo } from "@/components/demeter-logo";
 import {
   CRITERIA,
   FAQ,
   HACKATHON,
   IDEAS,
   PRIZES,
+  PHASES,
   SCHEDULE,
   SIGNUP_URL,
   TOOLKIT,
@@ -240,8 +243,9 @@ function Ticker() {
 function PresentedBy() {
   return (
     <section className="border-b border-line bg-ink-raised">
-      <div className="mx-auto flex max-w-[1180px] flex-col items-center gap-3 px-6 py-8 text-center lg:px-10">
-        <div className="flex items-center gap-4 sm:gap-8">
+      <div className="mx-auto flex max-w-[1180px] flex-col items-center justify-center gap-8 px-6 py-8 text-center md:flex-row md:gap-12 lg:px-10">
+        <div className="flex flex-col items-center gap-3">
+          <p className="label">Run by</p>
           <Image
             src="/logo-solid-con-texto-verde.svg"
             alt="alwaystrue"
@@ -249,18 +253,34 @@ function PresentedBy() {
             height={36}
             className="h-7 w-auto sm:h-9"
           />
-          <span aria-hidden="true" className="font-display text-2xl text-muted sm:text-3xl">
-            ×
-          </span>
-          <Image
-            src="/logos/iog.svg"
-            alt="Input Output"
-            width={168}
-            height={28}
-            className="h-5 w-auto sm:h-7"
-          />
         </div>
-        <p className="label">Run by alwaystrue · Sponsored by Input Output</p>
+        <span aria-hidden="true" className="hidden h-14 w-px bg-line-bright md:block" />
+        <div className="flex flex-col items-center gap-3">
+          <p className="label">Sponsored by</p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:gap-x-10">
+            <li>
+              <Image
+                src="/logos/iog.svg"
+                alt="Input Output"
+                width={140}
+                height={23}
+                className="h-5 w-auto sm:h-6"
+              />
+            </li>
+            <li>
+              <Image
+                src="/logos/cardano-foundation.svg"
+                alt="Cardano Foundation"
+                width={315}
+                height={87}
+                className="h-8 w-auto sm:h-9"
+              />
+            </li>
+            <li>
+              <DemeterLogo className="text-xl sm:text-2xl" />
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -410,57 +430,74 @@ function Schedule() {
           <div>
             <p className="label mb-6 !text-teal">How it runs</p>
             <h2 className="font-display text-display-sm text-bone md:text-display-md">
-              Four days, one build.
+              Two phases: hack, then pitch.
             </h2>
           </div>
           <p className="max-w-measure text-lg leading-relaxed text-muted">
-            The Hackathon Period runs from 12:00 on 10 December to 18:00 on 13
-            December, the submission deadline. Teams submit through two Google Forms, every team
-            records an interview with alwaystrue, and only shortlisted teams present on a recorded
-            call. All times are UTC.
+            The Hacking Phase runs from 12:00 on 10 December to 18:00 on 13 December, the
+            submission deadline, and is for code only. In the Business Phase, on 14 and 15
+            December, every team prepares a pitch. The teams we ask present it on a recorded call of
+            about 20 minutes; the rest upload it to their repository as a PDF. All times are UTC.
           </p>
         </div>
 
         <ol className="relative mt-14 grid gap-0 border-l border-line-bright pl-8 md:ml-4">
-          {SCHEDULE.map((step) => (
-            <li key={step.name} className="relative pb-10 last:pb-0">
-              <span
-                aria-hidden="true"
-                className={`absolute -left-[2.35rem] top-1.5 h-3 w-3 rounded-full border-2 ${step.tag ? "border-brand bg-brand shadow-[0_0_16px_rgba(154,244,123,0.6)]" : "border-line-bright bg-ink"}`}
-              />
-              <div className="grid gap-2 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8">
-                <span className="font-mono text-sm text-bone">{step.when}</span>
-                <div>
-                  <h3 className="flex flex-wrap items-center gap-3 font-display text-2xl leading-tight text-bone">
-                    {step.name}
-                    {step.tag ? (
-                      <span className="label border border-[rgba(154,244,123,0.5)] px-2 py-0.5 !text-brand">
-                        {step.tag}
-                      </span>
-                    ) : null}
+          {SCHEDULE.map((step, i) => (
+            <Fragment key={step.name}>
+              {step.phase && step.phase !== SCHEDULE[i - 1]?.phase ? (
+                <li className="relative pb-10">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[2.6rem] top-1 h-4 w-4 rotate-45 border-2 border-teal bg-ink"
+                  />
+                  <p className="label !text-teal">{PHASES[step.phase].when}</p>
+                  <h3 className="mt-2 font-display text-3xl leading-tight text-bone md:text-4xl">
+                    {PHASES[step.phase].name}
                   </h3>
                   <p className="mt-3 max-w-measure text-base leading-relaxed text-muted">
-                    {step.summary}
+                    {PHASES[step.phase].summary}
                   </p>
-                  {step.form ? (
-                    step.form.href ? (
-                      <a
-                        href={step.form.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="label mt-4 inline-block border-b border-line-bright pb-1 !text-bone transition-colors hover:border-brand hover:!text-brand"
-                      >
-                        {step.form.label} →
-                      </a>
-                    ) : (
-                      <p className="label mt-4 !text-muted">
-                        {step.form.label}: link posted here when it opens
-                      </p>
-                    )
-                  ) : null}
+                </li>
+              ) : null}
+              <li className="relative pb-10 last:pb-0">
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[2.35rem] top-1.5 h-3 w-3 rounded-full border-2 ${step.tag ? "border-brand bg-brand shadow-[0_0_16px_rgba(154,244,123,0.6)]" : "border-line-bright bg-ink"}`}
+                />
+                <div className="grid gap-2 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8">
+                  <span className="font-mono text-sm text-bone">{step.when}</span>
+                  <div>
+                    <h3 className="flex flex-wrap items-center gap-3 font-display text-2xl leading-tight text-bone">
+                      {step.name}
+                      {step.tag ? (
+                        <span className="label border border-[rgba(154,244,123,0.5)] px-2 py-0.5 !text-brand">
+                          {step.tag}
+                        </span>
+                      ) : null}
+                    </h3>
+                    <p className="mt-3 max-w-measure text-base leading-relaxed text-muted">
+                      {step.summary}
+                    </p>
+                    {step.form ? (
+                      step.form.href ? (
+                        <a
+                          href={step.form.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="label mt-4 inline-block border-b border-line-bright pb-1 !text-bone transition-colors hover:border-brand hover:!text-brand"
+                        >
+                          {step.form.label} →
+                        </a>
+                      ) : (
+                        <p className="label mt-4 !text-muted">
+                          {step.form.label}: link posted here when it opens
+                        </p>
+                      )
+                    ) : null}
+                  </div>
                 </div>
-              </div>
-            </li>
+              </li>
+            </Fragment>
           ))}
         </ol>
       </div>

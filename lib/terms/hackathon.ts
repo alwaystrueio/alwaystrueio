@@ -12,7 +12,7 @@ export const HACKATHON_TERMS: TermsDocument = {
     summary:
         "The official rules of the Cardano DevX Hackathon, sponsored by IOG and operated by alwaystrue.",
     published: true,
-    updated: "2026-12-07",
+    updated: "2026-12-08",
     preamble: [
         "NO PURCHASE NECESSARY. A PURCHASE WILL NOT IMPROVE YOUR CHANCE OF WINNING.",
         "PLEASE READ THESE OFFICIAL RULES CAREFULLY BEFORE ENTERING. By entering or otherwise participating in the Hackathon, you agree to these Cardano DevX Hackathon Official Rules (“Official Rules”), which form a binding contract between you and Sponsor. These rules include grants of rights and indemnities to Sponsor, a class action waiver and a limitation of your remedies. Void where prohibited or restricted by law.",
@@ -55,7 +55,7 @@ export const HACKATHON_TERMS: TermsDocument = {
                         "Pass “just build” and “just test”, including the devnet end-to-end tests, and include tests written by the team for its own validators.",
                         "Have its validators deployed to the Cardano preprod network, with the deployed script addresses and policy IDs listed in the README.",
                         "Include a frontend that runs against preprod with a single command documented in the README (e.g. “just frontend”), with a “.env.example” file, and that accepts an externally provided preprod provider key (e.g. Blockfrost or Koios).",
-                        "At least one team member must have at least one recorded interview with AT during and/or after the hackathon.",
+                        "Include a pitch for the project that shows its possible profitability. AT may, at its discretion, ask any team to present its pitch in a recorded interview. Teams not asked to present must upload the pitch in PDF format to the repository by December 15th 6 pm, UTC-0; this upload is the only change after the Submission Deadline that will be taken into consideration.",
                     ],
                 },
                 "The “Submission Deadline” is December 13th 6 pm, UTC-0. Entries received after the Submission Deadline will not be considered. Submissions will be pre-screened on December 14th to select the shortlisted entrants. Shortlisted entrants will be required to present their project during a recorded video call on December 15th (the “Submission Presentation”). Further details will be provided to shortlisted entrants in advance. Limit one entry per individual or team. Team entries are permitted; all team members must individually register. The team is solely responsible for allocating any prize among its members.",
