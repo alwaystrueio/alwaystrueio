@@ -257,16 +257,20 @@ function PresentedBy() {
         <span aria-hidden="true" className="hidden h-14 w-px bg-line-bright md:block" />
         <div className="flex flex-col items-center gap-3">
           <p className="label">Sponsored by</p>
+          <div className="flex h-9 items-center">
+            <Image
+              src="/logos/iog.svg"
+              alt="Input Output"
+              width={140}
+              height={23}
+              className="h-5 w-auto sm:h-6"
+            />
+          </div>
+        </div>
+        <span aria-hidden="true" className="hidden h-14 w-px bg-line-bright md:block" />
+        <div className="flex flex-col items-center gap-3">
+          <p className="label">With support from</p>
           <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:gap-x-10">
-            <li>
-              <Image
-                src="/logos/iog.svg"
-                alt="Input Output"
-                width={140}
-                height={23}
-                className="h-5 w-auto sm:h-6"
-              />
-            </li>
             <li>
               <Image
                 src="/logos/cardano-foundation.svg"
