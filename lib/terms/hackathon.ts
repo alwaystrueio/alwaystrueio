@@ -117,7 +117,7 @@ export const HACKATHON_TERMS: TermsDocument = {
             id: "winner-verification-and-notification",
             heading: "WINNER VERIFICATION AND NOTIFICATION.",
             blocks: [
-                "Winners will be notified via the contact details provided at registration on or before December 18th 6 pm, UTC-0 . To claim a prize, each winner must, by December 23th 12 pm, UTC-0:",
+                "Winners will be notified via the contact details provided at registration on or before December 20th 6 pm, UTC-0 . To claim a prize, each winner must, by December 28th 12 pm, UTC-0:",
                 {
                     list: [
                         "provide their legal name, physical address and any other identity verification information or documentation requested by Sponsor;",
@@ -195,7 +195,7 @@ export const HACKATHON_TERMS: TermsDocument = {
             id: "winners-list",
             heading: "WINNERS LIST.",
             blocks: [
-                "For a list of winners, available after December 18th 6 pm, UTC-0, send a request to contact@alwaystrue.io.",
+                "For a list of winners, available after December 20th 6 pm, UTC-0, send a request to contact@alwaystrue.io.",
             ],
         },
     ],

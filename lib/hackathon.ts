@@ -155,10 +155,10 @@ export const SCHEDULE = [
   },
   {
     phase: null,
-    when: "By 18 Dec · 18:00",
+    when: "By 20 Dec · 18:00",
     name: "Winners notified",
     summary:
-      "Winners are contacted through the details they registered with, and have until 12:00 on 23 December to complete verification and claim their prize.",
+      "Winners are contacted through the details they registered with, and have until 12:00 on 28 December to complete verification and claim their prize.",
     tag: null,
     form: null,
   },
@@ -224,7 +224,7 @@ export const FAQ = [
   },
   {
     q: "How are prizes paid?",
-    a: "Prizes are set in USD and paid in digital currency of IOG's choosing, likely ADA or a Cardano stablecoin. Winners need a Cardano wallet, must complete identity and tax verification by 23 December, and are responsible for their own taxes and fees.",
+    a: "Prizes are set in USD and paid in digital currency of IOG's choosing, likely ADA or a Cardano stablecoin. Winners need a Cardano wallet, must complete identity and tax verification by 28 December, and are responsible for their own taxes and fees.",
   },
   {
     q: "Does it cost anything?",
