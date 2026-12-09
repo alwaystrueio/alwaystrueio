@@ -9,6 +9,9 @@
  */
 export const SIGNUP_URL: string | null = "https://luma.com/nbz5nwo6";
 
+/** The hackathon is hosted on alwaystrue's Discord server. */
+export const DISCORD_URL = "https://discord.gg/DFQgWhMYmy";
+
 /**
  * The two Google Forms teams fill in. While a URL is null the schedule names
  * the form without linking it.
@@ -19,8 +22,13 @@ export const FINAL_FORM_URL: string | null = null;
 export const HACKATHON = {
   name: "Cardano DevX Hackathon",
   edition: "2026",
-  /** The Hackathon Period, as set by the official rules. */
+  /**
+   * The Hackathon Period, as set by the official rules: the Hacking Phase,
+   * ending at the submission deadline. Use it wherever the rules are cited.
+   */
   date: "10–13 December 2026",
+  /** The whole run, Hacking and Business Phases. What the event is billed as. */
+  span: "10–15 December 2026",
   shortDate: "10 Dec",
   dateConfirmed: true,
   format: "Online",
@@ -35,14 +43,34 @@ export const PRIZES = [
   { place: "3rd", amount: 4_000 },
 ] as const;
 
+/**
+ * Rewards on top of the IOG prize pool, given by the hackathon's partners.
+ * They are not part of the official rules' prize section.
+ */
+export const PERKS = [
+  { from: "Demeter", title: "Flexible plan", who: "Every team that competes." },
+  { from: "Demeter", title: "Pro I plan", who: "Every shortlisted team." },
+  { from: "Demeter", title: "Pro II plan", who: "The winning teams." },
+  {
+    from: "Cardano Foundation",
+    title: "$5,000 to ship",
+    who: "One team, chosen by alwaystrue, to deliver its product on mainnet.",
+  },
+  {
+    from: "alwaystrue",
+    title: "Mainnet support",
+    who: "Technical support for promising teams, all the way to mainnet.",
+  },
+] as const;
+
 /** The three tools the hackathon is built around, in the order a participant meets them. */
 export const TOOLKIT = [
   {
     step: "Learn",
-    name: "Developer Portal",
+    name: "Cardano onboarding",
     description:
-      "Start with the onboarding on the Cardano Developer Portal: the extended UTxO model, validators, transactions, and the tools that build them.",
-    href: "https://developers.cardano.org",
+      "The new hands-on onboarding on the Cardano Developer Portal, built by alwaystrue with the Cardano Foundation: from UTxOs and validators to testing, security and production.",
+    href: "https://developers.cardano.org/docs/developers/onboarding/introduction/overview/",
     linkLabel: "developers.cardano.org",
   },
   {
@@ -84,13 +112,13 @@ export const PHASES = {
   hacking: {
     name: "Hacking Phase",
     when: "10–13 Dec",
-    summary: "Build the project. Code only: no pitches yet.",
+    summary: "Build the project: the code comes first, the pitch later.",
   },
   business: {
     name: "Business Phase",
     when: "14–15 Dec",
     summary:
-      "Turn the project into a business: prepare the pitch, and show that it can be profitable.",
+      "Turn the project into a business: prepare the pitch, and show that it can be profitable. Optional for teams whose pitch is already in their final commit.",
   },
 } as const;
 
@@ -122,7 +150,7 @@ export const SCHEDULE = [
     when: "10–13 Dec",
     name: "Build",
     summary:
-      "Build your project on the toolkit: validators on preprod, tests and a frontend. This phase is for code only.",
+      "Build your project on the toolkit: validators on preprod, tests and a frontend. Focus on the code; the pitch can wait for the Business Phase.",
     tag: null,
     form: null,
   },
@@ -131,7 +159,7 @@ export const SCHEDULE = [
     when: "13 Dec · 18:00",
     name: "Submission deadline",
     summary:
-      "Fill in the final form with your repository URL, the final commit SHA and, optionally, a hosted frontend URL. Only that commit is judged.",
+      "Fill in the final form with your repository URL, the final commit SHA and, optionally, a hosted frontend URL. Only that commit is judged. Want to stop here? Include your pitch as a PDF in that commit and you are still in the running to win.",
     tag: null,
     form: { label: "Final form", href: FINAL_FORM_URL },
   },
@@ -140,7 +168,7 @@ export const SCHEDULE = [
     when: "14 Dec",
     name: "Pitch preparation",
     summary:
-      "Every team prepares a pitch for its project that shows its possible profitability. Meanwhile the judges pre-screen the submissions and choose the shortlist.",
+      "Teams whose pitch is not in their final commit prepare one that shows their project's possible profitability. Meanwhile the judges pre-screen the submissions and choose the shortlist.",
     tag: null,
     form: null,
   },
@@ -149,7 +177,7 @@ export const SCHEDULE = [
     when: "15 Dec",
     name: "Shortlist presentations",
     summary:
-      "Only the teams we ask present their project and pitch to the judges, on a recorded video call of about 20 minutes. Every other team uploads its pitch as a PDF to its repository by 18:00, for a chance to win support from key ecosystem players to build it for real.",
+      "Only the teams we ask present their project and pitch to the judges, on a recorded video call of about 20 minutes. Every other team uploads its pitch as a PDF to its repository by 18:00, unless it is already in the final commit, for a chance to win support from key ecosystem players to build it for real.",
     tag: "Recorded call",
     form: null,
   },
@@ -162,6 +190,13 @@ export const SCHEDULE = [
     tag: null,
     form: null,
   },
+] as const;
+
+/** The judging panel. Photos are their X profile pictures, kept in public/judges. */
+export const JUDGES = [
+  { name: "Robertino Martinez", org: "alwaystrue", x: "theroberm", photo: "/judges/theroberm.jpg" },
+  { name: "Bora Oben", org: "Cardano Foundation", x: "boraonchain", photo: "/judges/boraonchain.jpg" },
+  { name: "Santiago Carmuega", org: "TxPipe", x: "santicarmuega", photo: "/judges/santicarmuega.jpg" },
 ] as const;
 
 /** The judging criteria, in the order the official rules list them. */
@@ -204,7 +239,7 @@ export const FAQ = [
   },
   {
     q: "What must the repository contain?",
-    a: "A new project, started during the hackathon: projects begun before it are not accepted, even in a fresh repository. The repository must be public from the start and created after 12:00 UTC on 10 December. Its first commit must be a project generated by cardano-init. “just build” and “just test” must pass, devnet end-to-end tests included, and you add tests for your own validators. Deploy the validators to preprod and list the script addresses and policy IDs in the README, alongside the team members and an overview of the project. The frontend must run against preprod with one documented command (for example “just frontend”), ship a “.env.example”, and accept a preprod provider key supplied by whoever runs it (Blockfrost or Koios).",
+    a: "A new project, started during the hackathon: projects begun before it are not accepted, even in a fresh repository. The repository must be public from the start and created after 12:00 UTC on 10 December. Its first commit must be a project generated by cardano-init. “just build” and “just test” must pass, devnet end-to-end tests included, and you add tests for your own validators. Deploy the validators to preprod and list the script addresses and policy IDs in the README, alongside the team members and an overview of the project. The frontend must run against preprod with one documented command (for example “just frontend”), ship a “.env.example”, and accept a preprod provider key supplied by whoever runs it (for example from Demeter).",
   },
   {
     q: "Can I leave notes for the reviewers in the repository?",
@@ -212,7 +247,11 @@ export const FAQ = [
   },
   {
     q: "What happens after the code is submitted?",
-    a: "The Business Phase, on 14 and 15 December. On 14 December every team prepares a pitch showing its project’s possible profitability, while the judges pre-screen the submissions. On 15 December the teams we ask present their project and pitch to the judges, on a recorded video call of about 20 minutes; every other team uploads its pitch as a PDF to its repository by 18:00 UTC and can win support from key ecosystem players to build the project for real.",
+    a: "The Business Phase, on 14 and 15 December. It is optional: a team that does not want to keep working after the submission deadline can include its pitch as a PDF in its final commit and is still in the running to win. On 14 December the other teams prepare a pitch showing their project’s possible profitability, while the judges pre-screen the submissions. On 15 December the teams we ask present their project and pitch to the judges, on a recorded video call of about 20 minutes; every other team that has not yet included its pitch uploads it as a PDF to its repository by 18:00 UTC, and can win support from key ecosystem players to build the project for real.",
+  },
+  {
+    q: "Is there anything to win besides the prize pool?",
+    a: "Yes. Demeter gives every competing team its Flexible plan, every shortlisted team its Pro I plan, and the winners its Pro II plan. The Cardano Foundation adds USD 5,000 for one team, chosen by alwaystrue, to deliver its product on mainnet. And alwaystrue will choose promising teams and give them technical support to reach mainnet.",
   },
   {
     q: "Do I have to use cardano-init and ContractsLibrary?",
