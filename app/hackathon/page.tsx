@@ -542,7 +542,7 @@ function Judging() {
           What the judges look for.
         </h2>
         <p className="mt-8 max-w-measure text-lg leading-relaxed text-muted">
-          A panel of three judges selected by alwaystrue
+          A panel of three judges selected by AlwaysTrue
           evaluates every eligible entry against five criteria. Only new
           functionality built for the hackathon is judged.
         </p>
