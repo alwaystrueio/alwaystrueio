@@ -11,7 +11,9 @@ import {
   FAQ,
   HACKATHON,
   IDEAS,
+  JUDGES,
   PRIZES,
+  PERKS,
   PHASES,
   SCHEDULE,
   SIGNUP_URL,
@@ -26,7 +28,7 @@ const RULES_HREF = termsPath(HACKATHON_TERMS);
 const INLINE_LINK =
   "border-b border-line-bright pb-px text-bone transition-colors hover:border-brand hover:text-brand";
 const TITLE = `${HACKATHON.name} — Build DeFi on Cardano, ${PRIZE_POOL} in prizes`;
-const DESCRIPTION = `An online hackathon, ${HACKATHON.date}, to build DeFi dApps and protocols on Cardano with cardano-init and ContractsLibrary. Run by alwaystrue, sponsored by ${HACKATHON.sponsor}. ${PRIZE_POOL} in prizes.`;
+const DESCRIPTION = `An online hackathon, ${HACKATHON.span}, to build DeFi dApps and protocols on Cardano with cardano-init and ContractsLibrary. Run by alwaystrue, sponsored by ${HACKATHON.sponsor}. ${PRIZE_POOL} in prizes.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -55,7 +57,7 @@ const UPDATES_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent(
 const TICKER = [
   `${PRIZE_POOL} in prizes`,
   "Build DeFi on Cardano",
-  HACKATHON.date,
+  HACKATHON.span,
   HACKATHON.format,
   "Sponsored by IOG",
   "cardano-init",
@@ -100,8 +102,12 @@ function Hero() {
           </span>
           <span>
             {HACKATHON.dateConfirmed
-              ? HACKATHON.date
-              : `Starting around ${HACKATHON.date}`}
+              ? HACKATHON.span
+              : `Starting around ${HACKATHON.span}`}
+          </span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
+          <span className="hidden sm:inline">
+            Hacking {PHASES.hacking.when} · Pitches {PHASES.business.when}
           </span>
         </p>
 
@@ -329,9 +335,11 @@ function Toolkit() {
             </h2>
           </div>
           <p className="max-w-measure text-lg leading-relaxed text-muted">
-            The hackathon is built on open-source tooling alwaystrue develops
-            with Input Output. You learn the foundations, generate a working
-            project in minutes, and spend the rest of the time on your idea.
+            The hackathon is built on alwaystrue&apos;s work for the ecosystem:
+            the Cardano onboarding, created with the Cardano Foundation, and
+            open-source tooling developed with Input Output. You learn the
+            foundations, generate a working project in minutes, and spend the
+            rest of the time on your idea.
           </p>
         </div>
 
@@ -421,6 +429,20 @@ function Prizes() {
             </li>
           ))}
         </ul>
+
+        <p className="label mt-20 !text-teal">Beyond the prize pool</p>
+        <ul className="mx-auto mt-8 grid max-w-3xl gap-px overflow-hidden rounded-sm border border-line bg-line text-left sm:grid-cols-2">
+          {PERKS.map((perk) => (
+            <li
+              key={perk.title}
+              className="bg-ink-raised p-6 last:sm:col-span-2 lg:p-8"
+            >
+              <p className="label !text-brand">{perk.from}</p>
+              <p className="mt-3 font-display text-3xl text-bone">{perk.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{perk.who}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -439,9 +461,11 @@ function Schedule() {
           </div>
           <p className="max-w-measure text-lg leading-relaxed text-muted">
             The Hacking Phase runs from 12:00 on 10 December to 18:00 on 13 December, the
-            submission deadline, and is for code only. In the Business Phase, on 14 and 15
-            December, every team prepares a pitch. The teams we ask present it on a recorded call of
-            about 20 minutes; the rest upload it to their repository as a PDF. All times are UTC.
+            submission deadline, and is for building. In the Business Phase, on 14 and 15
+            December, teams prepare a pitch. The teams we ask present it on a recorded call of
+            about 20 minutes; the rest upload it to their repository as a PDF. Done at the
+            deadline? Put your pitch in the final commit and you are still in the running. All
+            times are UTC.
           </p>
         </div>
 
@@ -518,11 +542,34 @@ function Judging() {
           What the judges look for.
         </h2>
         <p className="mt-8 max-w-measure text-lg leading-relaxed text-muted">
-          A panel of one to three judges selected by {HACKATHON.sponsor}{" "}
+          A panel of three judges selected by AlwaysTrue
           evaluates every eligible entry against five criteria. Only new
           functionality built for the hackathon is judged.
         </p>
-        <dl className="mt-14 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-14 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-3">
+          {JUDGES.map((judge) => (
+            <li key={judge.x} className="flex items-center gap-5 bg-ink p-6">
+              <Image
+                src={judge.photo}
+                alt=""
+                width={64}
+                height={64}
+                className="h-16 w-16 shrink-0 rounded-full border border-line-bright object-cover"
+              />
+              <div className="min-w-0">
+                <p className="font-display text-2xl text-bone">{judge.name}</p>
+                <p className="mt-1 text-sm text-muted">{judge.org}</p>
+                <a
+                  href={`https://x.com/${judge.x}`}
+                  className="mt-1 inline-block font-mono text-sm text-bone underline decoration-line-bright underline-offset-4 transition-colors hover:text-brand"
+                >
+                  @{judge.x}
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <dl className="mt-6 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {CRITERIA.map((c, i) => (
             <div
               key={c.name}
