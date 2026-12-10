@@ -16,7 +16,8 @@ export const DISCORD_URL = "https://discord.gg/DFQgWhMYmy";
  * The two Google Forms teams fill in. While a URL is null the schedule names
  * the form without linking it.
  */
-export const KICKOFF_FORM_URL: string | null = null;
+export const KICKOFF_FORM_URL: string | null =
+  "https://docs.google.com/forms/d/e/1FAIpQLSegVWui6s4pAWd9X5dt6QIJjARy3jxmbyn_kNFPO9iVyn_aVw/viewform";
 export const FINAL_FORM_URL: string | null = null;
 
 export const HACKATHON = {
