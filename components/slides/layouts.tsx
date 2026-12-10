@@ -103,8 +103,11 @@ export function ContentSlide({
   title: ReactNode;
   intro?: ReactNode;
   children?: ReactNode;
-  /** Pin the body to the bottom of the slide, or start it under the title for short bodies. */
-  align?: "bottom" | "top";
+  /**
+   * Pin the body to the bottom of the slide, start it under the title for short
+   * bodies, or centre it in the space left under the title.
+   */
+  align?: "bottom" | "top" | "center";
 }) {
   return (
     <div className="flex h-full flex-col">
@@ -116,7 +119,15 @@ export function ContentSlide({
         <p className="mt-[32px] max-w-[60ch] text-[32px] leading-snug text-muted">{intro}</p>
       ) : null}
       {children ? (
-        <div className={align === "bottom" ? "mt-auto pt-[48px]" : "pt-[64px]"}>{children}</div>
+        <div
+          className={clsx(
+            align === "bottom" && "mt-auto pt-[48px]",
+            align === "top" && "pt-[64px]",
+            align === "center" && "flex flex-1 flex-col justify-center pt-[48px]",
+          )}
+        >
+          {children}
+        </div>
       ) : null}
     </div>
   );

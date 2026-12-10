@@ -285,7 +285,7 @@ const SLIDES: DeckSlide[] = [
   {
     section: "The challenge",
     content: (
-      <ContentSlide eyebrow="The toolkit" title="Learn. Scaffold. Compose.">
+      <ContentSlide eyebrow="The toolkit" title="Learn. Scaffold. Compose." align="center">
         <CardGrid
           items={TOOLKIT.map((tool) => ({
             kicker: tool.step,
@@ -495,10 +495,9 @@ const SLIDES: DeckSlide[] = [
   {
     section: "Getting started",
     content: (
-      <ContentSlide eyebrow="Right now" title="Get set up today.">
+      <ContentSlide eyebrow="Right now" title="Get set up today." align="center">
         <CardGrid
           columns={5}
-          compact
           items={[
             {
               kicker: "Join",
