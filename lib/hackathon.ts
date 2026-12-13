@@ -18,7 +18,8 @@ export const DISCORD_URL = "https://discord.gg/DFQgWhMYmy";
  */
 export const KICKOFF_FORM_URL: string | null =
   "https://docs.google.com/forms/d/e/1FAIpQLSegVWui6s4pAWd9X5dt6QIJjARy3jxmbyn_kNFPO9iVyn_aVw/viewform";
-export const FINAL_FORM_URL: string | null = null;
+export const FINAL_FORM_URL: string | null =
+  "https://docs.google.com/forms/d/e/1FAIpQLScbpZwX06FYik69ok_DODGKyIpzinC1sX8ifBPry3sJS5uJBQ/viewform";
 
 export const HACKATHON = {
   name: "Cardano DevX Hackathon",
