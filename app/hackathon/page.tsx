@@ -16,8 +16,8 @@ import {
   PERKS,
   PHASES,
   SCHEDULE,
-  SIGNUP_URL,
   TOOLKIT,
+  WINNERS,
   formatUsd,
 } from "@/lib/hackathon";
 import { X_HANDLE } from "@/lib/site";
@@ -50,10 +50,6 @@ export const metadata: Metadata = {
   },
 };
 
-const UPDATES_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent(
-  `${HACKATHON.name}: notify me when registration opens`,
-)}`;
-
 const TICKER = [
   `${PRIZE_POOL} in prizes`,
   "Build DeFi on Cardano",
@@ -62,8 +58,10 @@ const TICKER = [
   "Sponsored by IOG",
   "cardano-init",
   "ContractsLibrary",
-  "Free to enter",
+  "Winners announced",
 ];
+
+const CARDANO_INIT_HREF = TOOLKIT.find((t) => t.name === "cardano-init")!.href;
 
 export default function HackathonPage() {
   return (
@@ -73,6 +71,7 @@ export default function HackathonPage() {
       <main>
         <Hero />
         <Ticker />
+        <Winners />
         <PresentedBy />
         <Brief />
         <Toolkit />
@@ -94,17 +93,9 @@ function Hero() {
       <div className="mx-auto max-w-[1180px] px-6 pb-16 pt-12 lg:px-10 lg:pb-24 lg:pt-20">
         <p className="label mb-8 flex flex-wrap items-center gap-x-3 gap-y-2 lg:mb-12">
           <span className="inline-flex items-center gap-2 border border-[rgba(154,244,123,0.4)] px-2.5 py-1 !text-brand">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand"
-            />
-            {HACKATHON.format} hackathon
+            {HACKATHON.format} hackathon · Finished
           </span>
-          <span>
-            {HACKATHON.dateConfirmed
-              ? HACKATHON.span
-              : `Starting around ${HACKATHON.span}`}
-          </span>
+          <span>{HACKATHON.span}</span>
           <span aria-hidden="true" className="hidden sm:inline">·</span>
           <span className="hidden sm:inline">
             Hacking {PHASES.hacking.when} · Pitches {PHASES.business.when}
@@ -120,30 +111,26 @@ function Hero() {
               Build DeFi on Cardano.
             </GlitchText>
             <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-muted">
-              An online hackathon for DeFi dApps and protocols. Learn on the
-              Developer Portal, scaffold with{" "}
+              An online hackathon for DeFi dApps and protocols. Teams learned
+              on the Developer Portal, scaffolded with{" "}
               <span className="font-mono text-base text-bone">cardano-init</span>,
-              build on{" "}
+              built on{" "}
               <span className="font-mono text-base text-bone">
                 ContractsLibrary
               </span>
-              , and compete for{" "}
+              , and competed for{" "}
               <span className="text-brand">{PRIZE_POOL} in prizes</span>.
             </p>
-            <SignUp className="mt-10" />
+            <Actions className="mt-10" />
           </div>
           <Terminal />
         </div>
 
         <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line lg:mt-20 lg:grid-cols-4">
           <Stat label="Prize pool" value={PRIZE_POOL} accent />
-          <Stat
-            label="Starts"
-            value={HACKATHON.shortDate}
-            note={HACKATHON.dateConfirmed ? undefined : "TBC"}
-          />
+          <Stat label="Ran" value={HACKATHON.shortSpan} />
           <Stat label="Format" value={HACKATHON.format} />
-          <Stat label="Entry" value="Free" />
+          <Stat label="Winners" value={String(WINNERS.length)} />
         </dl>
       </div>
     </CrtHero>
@@ -243,6 +230,44 @@ function Ticker() {
         ))}
       </ul>
     </div>
+  );
+}
+
+function Winners() {
+  return (
+    <section id="winners" className="relative isolate scroll-mt-16 overflow-hidden border-b border-line">
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2 top-0 -z-10 h-[28rem] w-[48rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[rgba(154,244,123,0.08)] blur-[120px]"
+      />
+      <div className="mx-auto max-w-[1180px] px-6 py-20 lg:px-10 lg:py-28">
+        <p className="label mb-6 !text-teal">The winners</p>
+        <h2 className="max-w-[22ch] font-display text-display-sm text-bone md:text-display-md">
+          Three protocols built for Cardano.
+        </h2>
+        <ol className="mt-14 grid gap-px overflow-hidden rounded-sm border border-line bg-line lg:grid-cols-3">
+          {WINNERS.map((winner, i) => (
+            <li key={winner.name} className="flex flex-col bg-ink-raised p-6 lg:p-8">
+              <div className="flex items-center justify-between gap-4">
+                <p className={`label ${i === 0 ? "!text-brand" : ""}`}>
+                  {PRIZES[i].place} place
+                </p>
+                <p className="font-mono text-sm text-bone">
+                  {formatUsd(PRIZES[i].amount)}
+                </p>
+              </div>
+              <h3
+                className={`mt-8 font-display leading-none ${i === 0 ? "text-5xl text-brand lg:text-6xl" : "text-4xl text-bone lg:text-5xl"}`}
+              >
+                {winner.name}
+              </h3>
+              <p className="mt-4 text-lg leading-snug text-bone">{winner.tagline}</p>
+              <p className="mt-4 text-base leading-relaxed text-muted">{winner.note}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
 
@@ -460,12 +485,12 @@ function Schedule() {
             </h2>
           </div>
           <p className="max-w-measure text-lg leading-relaxed text-muted">
-            The Hacking Phase runs from 12:00 on 10 December to 18:00 on 13 December, the
-            submission deadline, and is for building. In the Business Phase, on 14 and 15
-            December, teams prepare a pitch. The teams we ask present it on a recorded call of
-            about 20 minutes; the rest upload it to their repository as a PDF. Done at the
-            deadline? Put your pitch in the final commit and you are still in the running. All
-            times are UTC.
+            The Hacking Phase ran from 12:00 on 10 December to 18:00 on 13 December, the
+            submission deadline, and was for building. In the Business Phase, on 14 and 15
+            December, teams prepared a pitch. The shortlisted teams presented it on a recorded call
+            of about 20 minutes; the rest uploaded it to their repository as a PDF. Teams that
+            stopped at the deadline could put their pitch in the final commit and stay in the
+            running. All times are UTC.
           </p>
         </div>
 
@@ -646,19 +671,22 @@ function Closing() {
     <section className="relative isolate overflow-hidden bg-brand">
       <div className="mx-auto max-w-[1180px] px-6 py-24 lg:px-10 lg:py-32">
         <p className="label mb-6 !text-[rgba(17,29,37,0.7)]">
-          {HACKATHON.format} · {PRIZE_POOL} in prizes · Free to enter
+          {HACKATHON.format} · {PRIZE_POOL} in prizes · Winners announced
         </p>
         <h2 className="max-w-[18ch] font-display text-display-sm text-ink md:text-display-md lg:text-display-lg">
           Your DeFi protocol starts with one command.
         </h2>
-        <SignUp className="mt-12" inverted />
+        <Actions className="mt-12" inverted />
       </div>
     </section>
   );
 }
 
-/** The registration call to action. Falls back to an email update until the form exists. */
-function SignUp({
+/**
+ * The page's calls to action now that the hackathon is over: the hero points
+ * to the winners, the closing band to cardano-init.
+ */
+function Actions({
   className = "",
   inverted = false,
 }: {
@@ -668,38 +696,27 @@ function SignUp({
   const primary = inverted
     ? "border-ink bg-ink !text-brand"
     : "border-brand bg-brand !text-ink";
-  const muted = inverted
-    ? "border-[rgba(17,29,37,0.4)] !text-ink"
-    : "border-line-bright !text-bone";
-  const link = inverted
-    ? "border-[rgba(17,29,37,0.4)] !text-ink hover:border-ink"
-    : "border-line-bright !text-bone hover:border-brand hover:!text-brand";
   const rules = inverted
     ? "border-[rgba(17,29,37,0.4)] !text-[rgba(17,29,37,0.7)] hover:border-ink hover:!text-ink"
     : "border-line hover:border-line-bright hover:text-bone";
   return (
     <div className={`flex flex-wrap items-center gap-x-6 gap-y-4 ${className}`}>
-      {SIGNUP_URL ? (
+      {inverted ? (
         <a
-          href={SIGNUP_URL}
+          href={CARDANO_INIT_HREF}
           target="_blank"
           rel="noopener noreferrer"
           className={`label inline-block border px-6 py-4 transition-opacity hover:opacity-85 ${primary}`}
         >
-          Register now →
+          Try cardano-init ↗
         </a>
       ) : (
-        <>
-          <span className={`label inline-block border px-6 py-4 ${muted}`}>
-            Registration opens soon
-          </span>
-          <a
-            href={UPDATES_HREF}
-            className={`label border-b pb-1 transition-colors ${link}`}
-          >
-            Email me when it opens
-          </a>
-        </>
+        <a
+          href="#winners"
+          className={`label inline-block border px-6 py-4 transition-opacity hover:opacity-85 ${primary}`}
+        >
+          See the winners ↓
+        </a>
       )}
       <Link
         href={RULES_HREF}

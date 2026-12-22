@@ -13,7 +13,7 @@ export default function Image() {
     facts: [
       `${formatUsd(HACKATHON.prizePool)} in prizes`,
       HACKATHON.span,
-      "Free entry",
+      "Winners announced",
     ],
   });
 }
