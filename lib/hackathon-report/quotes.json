@@ -1,0 +1,804 @@
+[
+  {
+    "topic": "building_on_cardano",
+    "theme": "eutxo-predictability",
+    "polarity": "praise",
+    "text": "The eUTxO model removes whole classes of bugs, such as reentrancy, and it makes validators easy to reason about and test"
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "eutxo-predictability",
+    "polarity": "praise",
+    "text": "a payment either satisfies every clause or never reaches a block"
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "aiken-praised",
+    "polarity": "praise",
+    "text": "Aiken was a pleasure to write: clear compiler errors, and the contracts library saved me real time."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "aiken-praised",
+    "polarity": "praise",
+    "text": "Aiken's type system caught real datum-shape bugs at compile time instead of on preprod."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "cardano-init-fast-start",
+    "polarity": "praise",
+    "text": "cardano-init got us from zero to Aiken, MeshJS, a devnet and passing tests on day one"
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "contracts-library-reuse",
+    "polarity": "praise",
+    "text": "saved days of work and kept our custom on-chain code small and auditable."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "local-devnet-praised",
+    "polarity": "praise",
+    "text": "Yaci makes it so much easier to test and I could never get it setup before."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "chain-data-provider-friction",
+    "polarity": "complaint",
+    "text": "I could not find a suitable public Cardano Preprod endpoint for a fully static dApp without API keys or additional infrastructure."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "chain-data-provider-friction",
+    "polarity": "complaint",
+    "text": "Reading chain data was the pain: Blockfrost closed signups, my Demeter key failed, and Koios blocks browser requests."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "chain-data-provider-friction",
+    "polarity": "complaint",
+    "text": "We lost Koios mid hackathon and had to scramble to switch our preprod provider to Demeter"
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "local-devnet-friction",
+    "polarity": "complaint",
+    "text": "The Yaci devnet doesn't run on Windows without virtualization/WSL, so I could only run the end-to-end tests in CI."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "learning-curve",
+    "polarity": "complaint",
+    "text": "the mental model of how data flows between off-chain code, transactions and on-chain validators"
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "offchain-integration-friction",
+    "polarity": "complaint",
+    "text": "getting the tooling and off-chain code working took longer than writing the contracts."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "offchain-integration-friction",
+    "polarity": "complaint",
+    "text": "Better built-in coin selection and automatic UTxO-splitting helpers in standard SDKs/templates would have saved me time battling failed transactions."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "wallet-friction",
+    "polarity": "complaint",
+    "text": "a web wallet can't connect to a dApp, collateral has to be set up first, and signing popups time out mid campaign."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "wallet-friction",
+    "polarity": "complaint",
+    "text": "There is still a lot of friction on mobile wallet support, so it is difficult to reach entry-level consumers"
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "opaque-errors-and-ledger-limits",
+    "polarity": "complaint",
+    "text": "a refused script says only \"evaluation failed\" unless you rebuild with traces on."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "immature-versioning",
+    "polarity": "complaint",
+    "text": "the library's current MeshJS builders target MeshJS 2.x while the cardano-init scaffold pins MeshJS 1.9"
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "docs-and-examples-gaps",
+    "polarity": "complaint",
+    "text": "The hardest part was getting wallets, UTxO selection, and the indexer to work together on Preprod. A working end-to-end example would have saved us time."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "small-ecosystem",
+    "polarity": "complaint",
+    "text": "the community is smaller than on other chains: fewer examples, libraries and answered questions, so you often build the missing piece yourself."
+  },
+  {
+    "topic": "building_on_cardano",
+    "theme": "testnet-services-gaps",
+    "polarity": "complaint",
+    "text": "What slowed me down was thin oracle data on preprod: Charli3's ADA/USD reading was a year old"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "first-run-download-timeout",
+    "polarity": "complaint",
+    "text": "have the doctor or a just devnet-setup step do that first Yaci download up front with a visible progress bar"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "first-run-download-timeout",
+    "polarity": "complaint",
+    "text": "It's a five-minute fix, but it's the first impression for every new builder, and right now it looks like failure."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "doctor-and-diagnostics",
+    "polarity": "request",
+    "text": "On native Windows it wouldn't run, yet cardano-init doctor reported \"DEPS OK — all required dependencies present\"."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "devnet-tests-skip-silently",
+    "polarity": "complaint",
+    "text": "`just test` stays green while skipping the devnet tests when Yaci isn't found, and Yaci doesn't run on Windows"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "one-command-wired-stack",
+    "polarity": "praise",
+    "text": "One command gave me on-chain (Aiken), off-chain (MeshJS) and a local devnet (Yaci) that already worked together through the blueprint and the .env file."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "one-command-wired-stack",
+    "polarity": "praise",
+    "text": "My first own validator with tests was committed 32 minutes after scaffolding."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "clean-component-seams",
+    "polarity": "praise",
+    "text": "the three components meet at exactly two artefacts — the CIP-57 blueprint and .env — so two people built in parallel for three days"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "contracts-library-saves-work",
+    "polarity": "praise",
+    "text": "Its Settings protocol (propose, delay, apply) holds my fee rate, fee recipient and pause switch"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "helps-newcomers",
+    "polarity": "praise",
+    "text": "For someone starting from zero in blockchain, like me, not having to choose the tools or figure out how to put them together was the biggest help."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "agent-friendly",
+    "polarity": "praise",
+    "text": "made it easy to go straight from scaffolding to building and testing both on-chain and off-chain code—especially when working with AI coding agents."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "helps-newcomers",
+    "polarity": "praise",
+    "text": "cardano-init let me go from zero to a compiling, tested monorepo (Aiken + MeshJS + ContractsLibrary + Justfile) in minutes instead of spending two days on glue code."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "windows-unsupported",
+    "polarity": "complaint",
+    "text": "the doctor's install hints were Linux shell commands, and the Yaci devnet doesn't run on win32, so I couldn't run the devnet tests locally."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "preview-default-no-network-flag",
+    "polarity": "complaint",
+    "text": "The scaffold is set to preview and has no option to change it, but the hackathon requires preprod, so I had to switch it by hand."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "no-preprod-deploy-path",
+    "polarity": "request",
+    "text": "publishing reference scripts for our ten validators costs about 370 tADA per wallet"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "frontend-template-request",
+    "polarity": "request",
+    "text": "The generated project stops at the off-chain code, so we had to build the web app and the wallet connection from scratch"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "browser-bundling-and-cors",
+    "polarity": "complaint",
+    "text": "Mesh's Node built-ins (buffer, stream, util, events, process) had to be mapped by hand because polyfill shims resolve from the off-chain package"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "provider-setup-and-stale-endpoints",
+    "polarity": "complaint",
+    "text": "the generated Koios provider, with no API key, sends \"Bearer undefined\", which Koios rejects with a 403 that Mesh reports as \"No UTxOs found\"."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "dependency-version-mismatch",
+    "polarity": "complaint",
+    "text": "I lost time on one thing: the Aiken library was pinned at v0.1.0 while the MeshJS package was v0.2.0"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "devnet-flaky-or-conflicting",
+    "polarity": "complaint",
+    "text": "Any call to the yaci-devkit wrapper, even --version, kills a running devnet, and on a fresh install the first test run times out"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "devnet-flaky-or-conflicting",
+    "polarity": "complaint",
+    "text": "once there were two devnet test files they raced for the faucet's single UTxO and failed intermittently."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "tests-slow-or-heavy",
+    "polarity": "complaint",
+    "text": "On the fresh scaffold about 6 of the 8 minutes of `just test` were the devnet run."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "doctor-and-diagnostics",
+    "polarity": "request",
+    "text": "make it probe the toolchain (run --version plus a tiny build) and offer the local source build"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "giftcard-example-hard-to-remove",
+    "polarity": "request",
+    "text": "Removing the gift-card example: it meant deleting files in four places"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "docs-and-onboarding-guides",
+    "polarity": "request",
+    "text": "Getting from “the project is scaffolded” to seeing my first transaction succeed."
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "env-file-handling",
+    "polarity": "complaint",
+    "text": "running components rewrite a tracked file (a local URL can end up in a commit), and the dashboard bakes it in at build time"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "npx-install-fails-silently",
+    "polarity": "complaint",
+    "text": "running it via npx produced no output and a non-zero exit with no error message"
+  },
+  {
+    "topic": "cardano_init",
+    "theme": "no-friction-reported",
+    "polarity": "praise",
+    "text": "our team didn't hit any blockers or friction along the way."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "saves-time",
+    "polarity": "praise",
+    "text": "It let me build much more than I could have from scratch in three days."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "composes-cleanly",
+    "polarity": "praise",
+    "text": "The Settings contract composed as shipped: we used its propose+apply flow and reference input to add a pause that blocks claims without ever trapping user funds"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "saves-time",
+    "polarity": "praise",
+    "text": "it's the piece we'd least want to write ourselves, because vesting is where time, release and recovery semantics get subtly wrong."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "onchain-offchain-pairing",
+    "polarity": "praise",
+    "text": "Having the Aiken predicate and the MeshJS builder as a matched pair meant our validators and transactions agreed on who must sign"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "composes-cleanly",
+    "polarity": "praise",
+    "text": "Settings, pluggable authorization and the DAO composed into a full protocol without forking anything"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "docs-specs-tests-helpful",
+    "polarity": "praise",
+    "text": "Reading the spec saved us from two wrong architectures. The MeshJS builders returning PartEntry[] lists"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "docs-specs-tests-helpful",
+    "polarity": "praise",
+    "text": "The CAUTION and WARNING notes in the Aiken docs were very helpful."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "composes-cleanly",
+    "polarity": "praise",
+    "text": "each of our clauses is one small validator plugged in as a rule, and the owner can add or remove them without redeploying the wallet."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "composes-cleanly",
+    "polarity": "praise",
+    "text": "the library contract is used exactly as published. That saved me from writing and auditing a vesting from scratch."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "easy-to-use",
+    "polarity": "praise",
+    "text": "Master class on providing everything i needed and im a super noob."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "pre-release-unaudited",
+    "polarity": "complaint",
+    "text": "Not a 10 because it is pre-release and not audited, and the Aiken and npm packages have to be pinned and bumped together by hand."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "version-alignment",
+    "polarity": "complaint",
+    "text": "the current MeshJS builders target MeshJS 2.x while the cardano-init scaffold pins MeshJS 1.9, so we had to pin an older library release"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "offchain-builder-gaps",
+    "polarity": "complaint",
+    "text": "several builders attach scripts instead of using reference scripts, and there are encoders but no decoders, so we rewrote parts of them."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "offchain-builder-gaps",
+    "polarity": "complaint",
+    "text": "the DAO builders attach every script inline (one proposal came to 18.5 KB) and failed checks carry no trace labels"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "sharp-edges",
+    "polarity": "complaint",
+    "text": "launching Settings with ~1.5 ADA made later proposals fail (3 ADA worked)"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "sharp-edges",
+    "polarity": "complaint",
+    "text": "I hit an off-by-one in cancelParts, a 1.5 ADA floor too low for my datum, and an undocumented stake-registration step."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "sharp-edges",
+    "polarity": "complaint",
+    "text": "versions must be pinned together, the Settings validator is absent from my blueprint, and a pause only lands at the epoch boundary."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "coverage-limited",
+    "polarity": "complaint",
+    "text": "So I would recommend it, but with the warning that you will still write a lot of your own validators."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "coverage-limited",
+    "polarity": "complaint",
+    "text": "has good stuff but its defi only, my project is not defi related"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "contracts-too-rigid",
+    "polarity": "complaint",
+    "text": "the stock period limit is lovelace only, so the one thing i actually needed i had to write myself"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "contracts-too-rigid",
+    "polarity": "complaint",
+    "text": "We still had to fork it: we needed funds spread across many UTxOs at one address"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "contracts-too-rigid",
+    "polarity": "complaint",
+    "text": "we could not use the full smart wallet because it needs withdrawal scripts that Tx3 cannot register yet."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "escrow",
+    "polarity": "request",
+    "text": "The library only lists escrow as a candidate in its roadmap, with no implementation, so we wrote the whole state machine ourselves"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "spending-policy",
+    "polarity": "request",
+    "text": "Limiting this to just ADA/lovelace would've mean the concept isn't viable for a decent mount of teams operating on Cardano."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "merkle-distribution",
+    "polarity": "request",
+    "text": "having a reusable Merkle + bitmap primitive in ContractsLibrary would be very useful for Cardano DeFi incentives and airdrops."
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "learning-curve",
+    "polarity": "complaint",
+    "text": "I really just don't understand how it works well enough."
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "min-ada-default-too-low",
+    "polarity": "complaint",
+    "text": "Settings and vesting use a fixed 1.5 ADA minimum per output (DEFAULT_MIN_UTXO_LOVELACE in @contracts-library/meshjs 0.2.0), too little for a real Settings datum plus its pending copy, so our first devnet run failed"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "min-ada-default-too-low",
+    "polarity": "complaint",
+    "text": "claimParts gives the continuing vesting output a default of 1.5 ADA, but with its datum that output needs about 1.67 ADA, so a partial withdrawal of a token reward or of a small ada remainder fails to build"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "init-version-pin-mismatch",
+    "polarity": "complaint",
+    "text": "The v0.2.0 README says the Aiken and MeshJS packages release together, but its quickstart installs the npm `next` tag and shows an Aiken dependency pinned to `v0.1.0`"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "version-compatibility-unclear",
+    "polarity": "request",
+    "text": "@contracts-library/meshjs 0.2.0 requires MeshJS 2.x, the cardano-init scaffold generates MeshJS 1.9, and nothing in either README states the compatible version matrix"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "settings-not-in-blueprint",
+    "polarity": "complaint",
+    "text": "The Settings validator ships precompiled in @contracts-library/meshjs, not in the project's CIP-57 blueprint, so a non-MeshJS tool would have to compile it from contracts-library-aiken itself"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "settings-single-field-wrapper",
+    "polarity": "complaint",
+    "text": "Our first four-field params failed at launch with no clear message; we found the rule in the source and wrapped them in a one-field type"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "more-composition-examples",
+    "polarity": "request",
+    "text": "The docs could use more end-to-end examples of composing the modules (e.g. Settings + withdraw-zero in a multi-validator protocol) with matching off-chain (MeshJS) code"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "more-composition-examples",
+    "polarity": "request",
+    "text": "there is little guidance on building the transactions that use the wallet (which redeemers, which withdrawals, which reference scripts go in), so we worked it out from the validator code and the tests"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "cancel-recovery-time-bound",
+    "polarity": "complaint",
+    "text": "The recover builder accepts a transaction start time equal to the recovery time, while the spec says strictly after, so we added our own guard and tests"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "vesting-rules-underdocumented",
+    "polarity": "complaint",
+    "text": "vesting's Cancel gives the locker any vested-but-unclaimed funds, which surprised me for a pay use case and deserves a bigger warning"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "smart-wallet-footguns",
+    "polarity": "complaint",
+    "text": "money sent to the Smart Wallet in the normal way can get stuck. It's in the spec, but we only noticed it late"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "settings-update-lifecycle",
+    "polarity": "complaint",
+    "text": "a change is always two transactions, propose then apply, and apply is only valid after the propose transaction's validity window has closed"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "tx-size-reference-scripts",
+    "polarity": "complaint",
+    "text": "Deploying 4 withdraw-0 scripts inline went over the 16 KB tx limit, so I wrote my own CIP-33 reference script helpers"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "opaque-validator-errors",
+    "polarity": "complaint",
+    "text": "The threshold, allow-list and fee-cap checks print no label, so on-chain failures read only \"evaluation failed\""
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "meshjs-behaviour",
+    "polarity": "complaint",
+    "text": "Mesh decodes a datum's constructor index as a bigint, so comparing it with a number silently failed and every condition read as the same kind"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "meshjs-behaviour",
+    "polarity": "complaint",
+    "text": "KoiosProvider.fetchAddressUTxOs returns an empty list on any error, so a 429 looks like an empty wallet"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "browser-bundling",
+    "polarity": "complaint",
+    "text": "production builds crashed with a runtime inheritance error due to a circular CommonJS require in @harmoniclabs/cbor (SubCborRef / CborString), which required a custom Vite plugin workaround"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "yaci-devnet",
+    "polarity": "complaint",
+    "text": "Yaci DevKit has no down command, and killing the wrapper leaves yaci-cli and the node running"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "cardano-init-scaffold-defects",
+    "polarity": "complaint",
+    "text": "npm install -g cardano-init fails because install.js untars through Git Bash, which reads a C:\\... destination as a remote host"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "builder-helper-gaps",
+    "polarity": "request",
+    "text": "the library's spend builder pays without a datum, and we needed to pay our settlement script with an inline Order datum"
+  },
+  {
+    "topic": "bugs_and_doc_gaps",
+    "theme": "catalog-coverage-maturity",
+    "polarity": "request",
+    "text": "Agents struggled sometimes to understand which contracts were available vs. experimental"
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "cardano-dev-skills",
+    "polarity": "praise",
+    "text": "Pointing it to cardano-dev-skills helped it avoid outdated Cardano APIs"
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "agents-md-stale-or-clashing",
+    "polarity": "complaint",
+    "text": "it calls plutus.json a build artifact, which broke the hosted build on Vercel (no Aiken there) until we bundled the blueprint."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "went-well",
+    "polarity": "praise",
+    "text": "It became effective once I made it print the node's rejection reason instead of guessing."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "devnet-env-friction",
+    "polarity": "complaint",
+    "text": "checks that fail on broken rules worked far better than written instructions; the main pain was agents killing the shared devnet"
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "human-verification",
+    "polarity": "neutral",
+    "text": "the most important bug only showed up when I tested with real Lace wallets myself."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "stale-cardano-knowledge",
+    "polarity": "complaint",
+    "text": "it missed two design flaws in the validator; a separate adversarial review agent found both, with failing tests."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "agents-md-stale-or-clashing",
+    "polarity": "complaint",
+    "text": "AGENTS.md describes the starter example, so it became out of date once I replaced the gift card with my own protocol."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "build-test-loop",
+    "polarity": "praise",
+    "text": "the devnet end-to-end test in CI caught real errors before they reached preprod."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "devnet-env-friction",
+    "polarity": "complaint",
+    "text": "an occasional silent hang in the devnet test is the worst case for an agent, because a hang gives it nothing to act on."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "second-agent-review",
+    "polarity": "praise",
+    "text": "the contract did not require the NFT to reach the buyer: the transaction library was returning it as change, so the tests passed."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "stale-cardano-knowledge",
+    "polarity": "complaint",
+    "text": "coding agents still occasionally hallucinate outdated Aiken/off-chain SDK syntax unless we explicitly pointed them to the generated template patterns"
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "stale-cardano-knowledge",
+    "polarity": "complaint",
+    "text": "Agents handled boilerplate and docs well once the scaffold compiled, but they repeatedly stumbled on Cardano-specific pitfalls"
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "mixed",
+    "polarity": "neutral",
+    "text": "the agent would patch things I didn't fully understand, so I could ship without learning the underlying Cardano flow."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "agents-md-stale-or-clashing",
+    "polarity": "complaint",
+    "text": "AGENTS.md forbids aggregating long-running modes at the top level, but the hackathon required a single just frontend command"
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "agents-md-helped",
+    "polarity": "praise",
+    "text": "The generated AGENTS.md matters more than it looks. Its golden rules (the blueprint is the contract, never hand-edit .env, update spec/ with every validator change)"
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "interface-contract",
+    "polarity": "praise",
+    "text": "every agent — and there were several working in parallel — started from the same rules instead of re-deriving them."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "human-verification",
+    "polarity": "neutral",
+    "text": "agents wrote parts that passed their own tests, but connecting them into a running product still needed careful human review."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "interface-contract",
+    "polarity": "praise",
+    "text": "kept the agent inside the interface contract instead of reaching across directories or hand-wiring config, which is the usual failure"
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "helped-learning",
+    "polarity": "praise",
+    "text": "allowed me, as a solo participant with no previous Cardano development experience, to deliver a functional and extensively tested Preprod MVP."
+  },
+  {
+    "topic": "coding_agents",
+    "theme": "agents-md-stale-or-clashing",
+    "polarity": "complaint",
+    "text": "The default AGENTS.md was decent but only caters to basic usage."
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "preprod-deployment",
+    "polarity": "request",
+    "text": "A worked example of a full protocol on preprod: deploying reference scripts, using a stake credential for script-held ADA"
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "preprod-deployment",
+    "polarity": "request",
+    "text": "there is a gap between \"runs on devnet\" and \"works on preprod\". A short guide on deploying to a public testnet would have saved us time"
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "wallet-funding",
+    "polarity": "request",
+    "text": "a short guide to set up a wallet on Preprod and get test ADA from the faucet, because I didn't understand what it was or how to do it."
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "advanced-topics",
+    "polarity": "request",
+    "text": "Writing a keeper or bot that watches the chain and acts when a condition is met."
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "debugging-guide",
+    "polarity": "request",
+    "text": "how to get and read a node's refusal reason (BadInputsUTxO, NoCollateralInputs and the like), since the client library reported only \"refused\"."
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "beginner-material",
+    "polarity": "request",
+    "text": "when Maestro went down the dev skills were still recommending to build on it yet it did not exist anymore"
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "thanks-organisers",
+    "polarity": "praise",
+    "text": "The hackathon itself, run in this innovative Discord format, was a great experience for me."
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "responsive-support",
+    "polarity": "praise",
+    "text": "the organizers were very active on Discord, answering all types of questions."
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "format-requirements",
+    "polarity": "praise",
+    "text": "pushed me to build a working protocol rather than a demo"
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "timing-pressure",
+    "polarity": "complaint",
+    "text": "the 3 day sprint was quite intensive and pushed us to our limits, it also caused room for pressure, low architecture priority"
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "contractslibrary-guides",
+    "polarity": "request",
+    "text": "how to embed one of its validators (for example vesting/linear) inside your own, and how to read Settings as a reference input."
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "tools-accelerated",
+    "polarity": "praise",
+    "text": "Having a contract, off-chain code and a live-node test working together from the first commit meant we could spend our time on the idea."
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "bugs-friction",
+    "polarity": "complaint",
+    "text": "The biggest pain point was version mismatch: the scaffold pulled in different ContractsLibrary versions on-chain (v0.1.0) and off-chain (0.2.0)."
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "contractslibrary-requests",
+    "polarity": "request",
+    "text": "What would have changed our decision is one page: \"adopt this contract into your cardano-init project\""
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "contractslibrary-requests",
+    "polarity": "request",
+    "text": "the library is a box of parts, and the docs stop at the parts."
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "rules-forms-friction",
+    "polarity": "complaint",
+    "text": "The rule against text aimed at automated reviewers left it unclear whether we could update the AGENTS.md that cardano-init generates"
+  },
+  {
+    "topic": "contracts_library",
+    "theme": "needs-docs-examples",
+    "polarity": "complaint",
+    "text": "No le pongo más porque los ejemplos y la documentación giran alrededor del gift card",
+    "language": "es",
+    "translation": "I'm not scoring it higher because the examples and documentation revolve around the gift card"
+  },
+  {
+    "topic": "onboarding_and_event",
+    "theme": "rules-forms-friction",
+    "polarity": "complaint",
+    "text": "que este formulario, si bien es para todo el equipo, las preguntas no se ajustan a los roles.",
+    "language": "es",
+    "translation": "that this form, although it is for the whole team, has questions that don't fit each role"
+  }
+]

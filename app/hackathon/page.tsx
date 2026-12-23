@@ -21,6 +21,7 @@ import {
   formatUsd,
 } from "@/lib/hackathon";
 import { X_HANDLE } from "@/lib/site";
+import { formatCount, formatNps, PEOPLE, SCORES, stats } from "@/lib/hackathon-report";
 import { HACKATHON_TERMS, termsPath } from "@/lib/terms";
 
 const PRIZE_POOL = formatUsd(HACKATHON.prizePool);
@@ -59,7 +60,11 @@ const TICKER = [
   "cardano-init",
   "ContractsLibrary",
   "Winners announced",
+  "314 public entries",
+  "Results report out",
 ];
+
+const RESULTS_HREF = "/hackathon/results";
 
 const CARDANO_INIT_HREF = TOOLKIT.find((t) => t.name === "cardano-init")!.href;
 
@@ -72,6 +77,7 @@ export default function HackathonPage() {
         <Hero />
         <Ticker />
         <Winners />
+        <Results />
         <PresentedBy />
         <Brief />
         <Toolkit />
@@ -262,10 +268,73 @@ function Winners() {
                 {winner.name}
               </h3>
               <p className="mt-4 text-lg leading-snug text-bone">{winner.tagline}</p>
-              <p className="mt-4 text-base leading-relaxed text-muted">{winner.note}</p>
+              <p className="mt-4 flex-1 text-base leading-relaxed text-muted">{winner.note}</p>
+              <p className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+                <a
+                  href={winner.code}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label border-b border-line-bright pb-1 !text-bone transition-colors hover:border-brand hover:!text-brand"
+                >
+                  Code ↗
+                </a>
+                {winner.demo ? (
+                  <a
+                    href={winner.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="label border-b border-line-bright pb-1 !text-bone transition-colors hover:border-brand hover:!text-brand"
+                  >
+                    App ↗
+                  </a>
+                ) : null}
+              </p>
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+  );
+}
+
+/** A teaser for the results report: the headline numbers and a link to it. */
+function Results() {
+  const entries = stats.funnel.find((x) => x.stage.startsWith("Public entries"))!.count;
+  const passed = stats.funnel.find((x) => x.stage.startsWith("Passed"))!.count;
+  const init = SCORES.find((x) => x.key === "cardano-init")!;
+  const keep = stats.survey.keep_building["Yes, this project"];
+  return (
+    <section className="rule">
+      <div className="mx-auto max-w-[1180px] px-6 py-20 lg:px-10 lg:py-28">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+          <div>
+            <p className="label mb-6 !text-teal">The results</p>
+            <h2 className="max-w-[20ch] font-display text-display-sm text-bone md:text-display-md">
+              {formatCount(entries)} projects, and what {PEOPLE} builders told us.
+            </h2>
+          </div>
+          <p className="max-w-measure text-lg leading-relaxed text-muted">
+            What teams built in 78 hours, how they scored the tools, and where
+            building on Cardano still gets in the way. The full report, with
+            every number and its caveats.
+          </p>
+        </div>
+        <dl className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-line bg-line min-[420px]:grid-cols-2 lg:grid-cols-4">
+          <Stat label="Public entries" value={formatCount(entries)} />
+          <Stat label="Passed build and tests" value={formatCount(passed)} accent />
+          <Stat label="Tests in repos" value={formatCount(stats.projects.tests_in_repositories.total)} />
+          <Stat label="Will keep building" value={`${Math.round((keep / PEOPLE) * 100)}%`} />
+        </dl>
+        <p className="mt-4 text-sm text-muted">
+          cardano-init NPS {formatNps(init.nps)} from {init.n} answers, in a
+          survey that was part of the submission and was not anonymous.
+        </p>
+        <Link
+          href={RESULTS_HREF}
+          className="label mt-10 inline-block border border-brand bg-brand px-6 py-4 !text-ink transition-opacity hover:opacity-85"
+        >
+          Read the results report →
+        </Link>
       </div>
     </section>
   );
@@ -718,6 +787,12 @@ function Actions({
           See the winners ↓
         </a>
       )}
+      <Link
+        href={RESULTS_HREF}
+        className={`label border-b pb-1 transition-colors ${rules}`}
+      >
+        Results report →
+      </Link>
       <Link
         href={RULES_HREF}
         className={`label border-b pb-1 transition-colors ${rules}`}

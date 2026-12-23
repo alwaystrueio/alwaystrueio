@@ -1,0 +1,1439 @@
+{
+  "building_on_cardano": [
+    {
+      "id": "aiken-praised",
+      "label": "Aiken is pleasant for writing and testing validators",
+      "polarity": "praise",
+      "description": "Readable validators, fast built-in unit and property tests, type checks that catch bugs early, and clear blueprints.",
+      "people": 131,
+      "percent": 40
+    },
+    {
+      "id": "eutxo-predictability",
+      "label": "eUTxO determinism makes behaviour predictable and security easier to reason about",
+      "polarity": "praise",
+      "description": "Transactions can be evaluated before signing, fees are known, invalid actions are refused by the ledger, and invariants map to testable rules.",
+      "people": 113,
+      "percent": 34
+    },
+    {
+      "id": "contracts-library-reuse",
+      "label": "ContractsLibrary building blocks save days of validator work",
+      "polarity": "praise",
+      "description": "Vesting, Settings, smart wallet, DAO and authorization pieces compose without rewriting, keeping custom on-chain code small.",
+      "people": 105,
+      "percent": 32
+    },
+    {
+      "id": "cardano-init-fast-start",
+      "label": "cardano-init gets a working, tested project running quickly",
+      "polarity": "praise",
+      "description": "One command gives validators, off-chain code, tests and a devnet setup, so time goes into the product.",
+      "people": 102,
+      "percent": 31
+    },
+    {
+      "id": "chain-data-provider-friction",
+      "label": "Chain data providers are a major source of lost time",
+      "polarity": "complaint",
+      "description": "Blockfrost sign-ups closed, Koios CORS and rate limits, a Mesh provider sending a bad auth header, stale indexers, and no public browser-ready endpoint.",
+      "people": 64,
+      "percent": 20
+    },
+    {
+      "id": "learning-curve",
+      "label": "The eUTxO model and Cardano concepts take real effort to learn",
+      "polarity": "complaint",
+      "description": "Newcomers and account-model developers struggle with the mental model, data flow between off-chain and on-chain code, and terminology.",
+      "people": 51,
+      "percent": 16
+    },
+    {
+      "id": "local-devnet-friction",
+      "label": "Local devnet setup is painful, especially on Windows and some Macs",
+      "polarity": "complaint",
+      "description": "Yaci DevKit needs Linux, macOS, Docker or WSL, has Apple silicon and Intel Mac problems, download timeouts, and slow or flaky runs.",
+      "people": 47,
+      "percent": 14
+    },
+    {
+      "id": "meshjs-offchain-praised",
+      "label": "MeshJS and the CIP-57 blueprint connect contracts to apps well",
+      "polarity": "praise",
+      "description": "MeshJS handles transaction building and wallet connection in TypeScript and links to Aiken validators.",
+      "people": 46,
+      "percent": 14
+    },
+    {
+      "id": "docs-and-examples-gaps",
+      "label": "Docs and end-to-end examples are thin, stale or scattered",
+      "polarity": "complaint",
+      "description": "Requests for worked integration examples, clearer off-chain and debugging docs, docs that match published versions, and Spanish content.",
+      "people": 44,
+      "percent": 13
+    },
+    {
+      "id": "easy-onboarding",
+      "label": "Getting started was easy, with good docs and resources",
+      "polarity": "praise",
+      "description": "General statements that setup was simple or smooth, or that documentation and resources were sufficient, often in short answers.",
+      "people": 42,
+      "percent": 13
+    },
+    {
+      "id": "offchain-integration-friction",
+      "label": "Off-chain transaction building and browser integration take more effort than the contracts",
+      "polarity": "complaint",
+      "description": "MeshJS polyfills and WASM issues, API changes, coin and collateral handling, transaction chaining and type mismatches.",
+      "people": 39,
+      "percent": 12
+    },
+    {
+      "id": "immature-versioning",
+      "label": "Tooling is young: pre-release libraries and drifting versions",
+      "polarity": "complaint",
+      "description": "contracts-library is pre-release, Aiken and npm packages fall out of step, scaffold pins lag, and APIs change between releases.",
+      "people": 39,
+      "percent": 12
+    },
+    {
+      "id": "local-devnet-praised",
+      "label": "Yaci DevKit makes local end-to-end testing practical",
+      "polarity": "praise",
+      "description": "A local chain lets teams test full lifecycles and attacks, locally or in CI, before preprod.",
+      "people": 34,
+      "percent": 10
+    },
+    {
+      "id": "wallet-friction",
+      "label": "Browser and mobile wallets cause friction for dApps",
+      "polarity": "complaint",
+      "description": "Lace caching or slow refresh, already-spent UTxOs, collateral setup, signing timeouts, thin mobile and vote support, and Preview and Preprod looking identical.",
+      "people": 33,
+      "percent": 10
+    },
+    {
+      "id": "opaque-errors-and-ledger-limits",
+      "label": "Script errors are opaque and ledger limits surprise builders",
+      "polarity": "complaint",
+      "description": "Failures say little about which rule failed; minimum ADA per output and the 16 KB transaction limit force redesigns and workarounds.",
+      "people": 28,
+      "percent": 9
+    },
+    {
+      "id": "native-ledger-features",
+      "label": "Native ledger features enable designs that are hard elsewhere",
+      "polarity": "praise",
+      "description": "Native assets, one UTxO per position, reference inputs, separate staking credentials, CIP-113 and on-chain spending limits.",
+      "people": 27,
+      "percent": 8
+    },
+    {
+      "id": "testnet-services-gaps",
+      "label": "Faucets, oracles and other testnet services are unreliable or missing",
+      "polarity": "complaint",
+      "description": "Faucet captcha, rate limits and errors, stale or unavailable preprod oracle feeds, funding access and stablecoin on-ramps.",
+      "people": 20,
+      "percent": 6
+    },
+    {
+      "id": "small-ecosystem",
+      "label": "The community and adoption are small",
+      "polarity": "complaint",
+      "description": "Fewer examples, libraries and answers than larger chains, and doubts about adoption and business viability.",
+      "people": 9,
+      "percent": 3
+    }
+  ],
+  "cardano_init": [
+    {
+      "id": "one-command-wired-stack",
+      "label": "One command gives a wired, working project that saves setup time",
+      "polarity": "praise",
+      "description": "Scaffold connects Aiken, MeshJS, Yaci DevKit and Justfile with build and test working early, so teams went straight to their own validators.",
+      "people": 231,
+      "percent": 70
+    },
+    {
+      "id": "frontend-template-request",
+      "label": "Add a frontend template with wallet connection",
+      "polarity": "request",
+      "description": "Optional Vite or Next.js frontend with CIP-30 connect, wired to the off-chain package, blueprint and a provider proxy.",
+      "people": 58,
+      "percent": 18
+    },
+    {
+      "id": "contracts-library-saves-work",
+      "label": "The ContractsLibrary option saves real protocol work",
+      "polarity": "praise",
+      "description": "The --contracts-library option wired in Settings, pause switch, smart wallet or other contracts that teams did not have to write.",
+      "people": 54,
+      "percent": 16
+    },
+    {
+      "id": "no-preprod-deploy-path",
+      "label": "No guided step from local devnet to preprod",
+      "polarity": "request",
+      "description": "Deployment, script address and policy ID records, funding and hosting were all manual; users want a deploy recipe.",
+      "people": 44,
+      "percent": 13
+    },
+    {
+      "id": "clean-component-seams",
+      "label": "Blueprint and .env seam keeps components decoupled",
+      "polarity": "praise",
+      "description": "The CIP-57 blueprint plus .env contract let on-chain, off-chain, devnet and frontend be developed separately, in parallel or by multiple agents.",
+      "people": 43,
+      "percent": 13
+    },
+    {
+      "id": "windows-unsupported",
+      "label": "Devnet tests and tooling break on native Windows",
+      "polarity": "complaint",
+      "description": "Yaci DevKit does not run on win32, recipes and scripts assume a POSIX shell, and users had to move to WSL, Docker or CI.",
+      "people": 40,
+      "percent": 12
+    },
+    {
+      "id": "docs-and-onboarding-guides",
+      "label": "Needs walkthroughs and clearer documentation",
+      "polarity": "request",
+      "description": "Step-by-step path from scaffold to own contract, explanation of how files connect, wallet and faucet guidance, and non-English docs.",
+      "people": 40,
+      "percent": 12
+    },
+    {
+      "id": "doctor-and-diagnostics",
+      "label": "Doctor and error messages should catch real failures",
+      "polarity": "request",
+      "description": "Doctor reports OK when tools cannot run, checks too late or misses issues, and devnet failures give generic messages; users want preflight and readiness checks.",
+      "people": 39,
+      "percent": 12
+    },
+    {
+      "id": "no-friction-reported",
+      "label": "Reported no problems at all",
+      "polarity": "praise",
+      "description": "Respondent explicitly says nothing was frustrating or everything worked.",
+      "people": 38,
+      "percent": 12
+    },
+    {
+      "id": "helps-newcomers",
+      "label": "Makes a first Cardano project approachable",
+      "polarity": "praise",
+      "description": "Beginners and people from other chains say the structure and example helped them learn or get started.",
+      "people": 33,
+      "percent": 10
+    },
+    {
+      "id": "provider-setup-and-stale-endpoints",
+      "label": "Preprod provider setup is painful and defaults are stale",
+      "polarity": "complaint",
+      "description": "Outdated demeter.run URL, confusing keys, Blockfrost closing to new users, and no keyless Koios option.",
+      "people": 33,
+      "percent": 10
+    },
+    {
+      "id": "toolchain-install-and-platform",
+      "label": "Installing and aligning the toolchain takes manual fixes",
+      "polarity": "complaint",
+      "description": "Dependency installs, PATH, just version, ARM64, Apple Silicon or Intel Mac, proxy and restricted-network problems.",
+      "people": 33,
+      "percent": 10
+    },
+    {
+      "id": "preview-default-no-network-flag",
+      "label": "Defaults to preview with no network option",
+      "polarity": "complaint",
+      "description": "CARDANO_NETWORK is preview while the hackathon required preprod; users ask for a --network flag at generation.",
+      "people": 32,
+      "percent": 10
+    },
+    {
+      "id": "dependency-version-mismatch",
+      "label": "Generated dependency versions do not match",
+      "polarity": "complaint",
+      "description": "Mostly contracts-library-aiken v0.1.0 against @contracts-library/meshjs 0.2.0; also Aiken and Mesh version compatibility.",
+      "people": 29,
+      "percent": 9
+    },
+    {
+      "id": "devnet-flaky-or-conflicting",
+      "label": "The devnet is flaky or conflicts under test load",
+      "polarity": "complaint",
+      "description": "Faucet top-up failures, parallel test races, stalls, fixed ports, killing of running devnets, short time horizon and evaluation quirks.",
+      "people": 29,
+      "percent": 9
+    },
+    {
+      "id": "more-examples-and-templates",
+      "label": "Offer more examples and templates",
+      "polarity": "request",
+      "description": "Vesting, escrow, marketplace, DeFi, DAO, CIP standard or application-oriented starters and more contract examples.",
+      "people": 25,
+      "percent": 8
+    },
+    {
+      "id": "giftcard-example-hard-to-remove",
+      "label": "The gift card example is tedious to remove or replace",
+      "polarity": "request",
+      "description": "Leftover validator, tests, CLI commands, spec and docs had to be deleted or rewritten by hand; users ask for a bare or minimal option.",
+      "people": 24,
+      "percent": 7
+    },
+    {
+      "id": "agent-friendly",
+      "label": "AGENTS.md and the layout work well with AI coding agents",
+      "polarity": "praise",
+      "description": "Generated AGENTS.md, clear component boundaries and predictable commands made coding agents productive.",
+      "people": 23,
+      "percent": 7
+    },
+    {
+      "id": "devnet-tests-skip-silently",
+      "label": "just test passes while silently skipping devnet tests",
+      "polarity": "complaint",
+      "description": "Without Yaci DevKit the end-to-end step is skipped yet reports success unless CARDANO_INIT_REQUIRE_DEVNET=1 is set; users want it to fail loudly by default.",
+      "people": 20,
+      "percent": 6
+    },
+    {
+      "id": "browser-bundling-and-cors",
+      "label": "MeshJS and provider calls are hard to run in the browser",
+      "polarity": "complaint",
+      "description": "Node polyfills, WASM and bundler settings, CORS limits and keeping provider keys off the client took manual work.",
+      "people": 18,
+      "percent": 5
+    },
+    {
+      "id": "first-run-download-timeout",
+      "label": "First devnet run times out while Yaci downloads",
+      "polarity": "complaint",
+      "description": "A download of several hundred MB or more outlasts the startup wait and surfaces as a timeout or \"Cluster not found\", which looks like a broken scaffold.",
+      "people": 15,
+      "percent": 5
+    },
+    {
+      "id": "tests-slow-or-heavy",
+      "label": "The test loop is slow or resource heavy",
+      "polarity": "complaint",
+      "description": "just test takes several minutes, mostly the devnet step, and struggles on small machines; users ask for a fast tier.",
+      "people": 15,
+      "percent": 5
+    },
+    {
+      "id": "env-file-handling",
+      "label": "The root .env is committed, rewritten and confusing",
+      "polarity": "complaint",
+      "description": "The tracked .env gets overwritten by devnet runs, silently overrides values, and several env filenames conflict.",
+      "people": 15,
+      "percent": 5
+    },
+    {
+      "id": "npx-install-fails-silently",
+      "label": "The npx or npm install path fails without a useful error",
+      "polarity": "complaint",
+      "description": "The wrapper exited non-zero with no output, so users switched to a local install or the release binary.",
+      "people": 6,
+      "percent": 2
+    }
+  ],
+  "contracts_library": [
+    {
+      "id": "saves-time",
+      "label": "Saves development time",
+      "polarity": "praise",
+      "group": "opinion",
+      "description": "Reusing Settings, vesting, authorization or the smart wallet meant not writing and testing that code from scratch, leaving time for product-specific logic.",
+      "people": 173,
+      "percent": 53
+    },
+    {
+      "id": "composes-cleanly",
+      "label": "Pieces compose cleanly and work unmodified",
+      "polarity": "praise",
+      "group": "opinion",
+      "description": "Contracts and predicates plugged into custom validators without forking: withdraw-0 spenders, script beneficiaries, pluggable credentials, Settings as a reference input.",
+      "people": 100,
+      "percent": 30
+    },
+    {
+      "id": "escrow",
+      "label": "Escrow",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Milestone, delivery-confirmed, deposit or conditional-payment escrow with deadlines, refunds or arbitration.",
+      "people": 65,
+      "percent": 20
+    },
+    {
+      "id": "pre-release-unaudited",
+      "label": "Pre-release and not audited",
+      "polarity": "complaint",
+      "group": "opinion",
+      "description": "Beta or v0.x status and no audit were the most cited reasons for withholding points or restricting use to testnets.",
+      "people": 62,
+      "percent": 19
+    },
+    {
+      "id": "onchain-offchain-pairing",
+      "label": "Aiken and MeshJS parts match well",
+      "polarity": "praise",
+      "group": "opinion",
+      "description": "Matching off-chain builders, precompiled validators and datum encodings let transactions line up with on-chain rules on devnet and preprod.",
+      "people": 50,
+      "percent": 15
+    },
+    {
+      "id": "spending-policy",
+      "label": "Spending limits and delegated wallet rules",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Per-payment and per-period caps, native-asset limits, payee allow-lists, expiry, co-sign thresholds and delegated or agent spending.",
+      "people": 47,
+      "percent": 14
+    },
+    {
+      "id": "tested-and-safer",
+      "label": "Trusted, tested base that lowers security risk",
+      "polarity": "praise",
+      "group": "opinion",
+      "description": "Respondents felt safer building on tested or specified primitives for the risky parts such as vesting, admin and treasury code. Some call them audited, although others say the library is unaudited.",
+      "people": 35,
+      "percent": 11
+    },
+    {
+      "id": "easy-to-use",
+      "label": "Easy to use and beginner friendly",
+      "polarity": "praise",
+      "group": "opinion",
+      "description": "Described as easy, intuitive, quick to start or a good way to learn.",
+      "people": 35,
+      "percent": 11
+    },
+    {
+      "id": "nothing-missing",
+      "label": "Nothing missing",
+      "polarity": "neutral",
+      "group": "missing-contract",
+      "description": "Said they needed nothing beyond what the library offers.",
+      "people": 34,
+      "percent": 10
+    },
+    {
+      "id": "vesting-streaming",
+      "label": "Vesting variants and payment streaming",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Vesting or streaming with cliff, revocation or fair-split cancel, instalments, pause, validated locks or campaign-level vesting.",
+      "people": 32,
+      "percent": 10
+    },
+    {
+      "id": "general-approval",
+      "label": "General approval without detail",
+      "polarity": "praise",
+      "group": "opinion",
+      "description": "Short positive remarks such as good, great or useful, or broad statements that it has what is needed.",
+      "people": 31,
+      "percent": 9
+    },
+    {
+      "id": "needs-docs-examples",
+      "label": "Needs more documentation and examples",
+      "polarity": "complaint",
+      "group": "opinion",
+      "description": "Requests for end-to-end and composition examples, clearer docs on composing with custom validators, and beginner material; some had to read the source.",
+      "people": 30,
+      "percent": 9
+    },
+    {
+      "id": "coverage-limited",
+      "label": "Catalogue covers only part of a protocol",
+      "polarity": "complaint",
+      "group": "opinion",
+      "description": "Building blocks rather than whole protocols, a small or DeFi-only catalogue, so core logic still had to be written.",
+      "people": 25,
+      "percent": 8
+    },
+    {
+      "id": "version-alignment",
+      "label": "Version pinning and packaging friction",
+      "polarity": "complaint",
+      "group": "opinion",
+      "description": "Aiken and npm packages must be pinned and bumped together; mismatches with scaffold or Mesh versions, bundler dedupe and unpackaged CIP-113 core deployment.",
+      "people": 24,
+      "percent": 7
+    },
+    {
+      "id": "protocol-helpers",
+      "label": "Reusable protocol safety helpers",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Protocol-fee helpers, pause and guardian variants, double-satisfaction tagging, conditional gates, commit-reveal and similar small pieces.",
+      "people": 24,
+      "percent": 7
+    },
+    {
+      "id": "docs-specs-tests-helpful",
+      "label": "Specs, tests and code comments help",
+      "polarity": "praise",
+      "group": "opinion",
+      "description": "Spec folders, tests, CAUTION and WARNING comments, proofs or clear documentation were cited as useful.",
+      "people": 20,
+      "percent": 6
+    },
+    {
+      "id": "sharp-edges",
+      "label": "Bugs and undocumented pitfalls",
+      "polarity": "complaint",
+      "group": "opinion",
+      "description": "Specific defects or surprises hit during build: min-ADA floors, unrecoverable stray deposits, partial-claim and off-by-one issues, stake registration.",
+      "people": 19,
+      "percent": 6
+    },
+    {
+      "id": "offchain-builder-gaps",
+      "label": "Gaps in the MeshJS off-chain builders",
+      "polarity": "complaint",
+      "group": "opinion",
+      "description": "Builders are rigid or thin: inline scripts instead of reference scripts, one payout or lock per transaction, no decoders, claim defaults or bugs.",
+      "people": 18,
+      "percent": 5
+    },
+    {
+      "id": "token-nft-utilities",
+      "label": "Token, NFT and state-token utilities",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "One-shot and thread-token minting, CIP-68 helpers, controlled mint and burn, packaged CIP-113 core, test tokens.",
+      "people": 18,
+      "percent": 5
+    },
+    {
+      "id": "treasury-multisig",
+      "label": "Multisig, treasury and smart accounts",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "M-of-N treasury or quorum helpers, business treasury accounts, guarded or role-based wallets and timelocked treasuries.",
+      "people": 17,
+      "percent": 5
+    },
+    {
+      "id": "payout-splitting",
+      "label": "Revenue splits and batch payouts",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Payment splitters, revenue waterfalls, multi-recipient settlement and batched payouts.",
+      "people": 17,
+      "percent": 5
+    },
+    {
+      "id": "contracts-too-rigid",
+      "label": "Existing contracts did not fit the use case",
+      "polarity": "complaint",
+      "group": "opinion",
+      "description": "Shipped semantics needed forking or replacing, for example ADA-only period limits, a single-UTxO wallet or a Settings contract that is not flexible enough.",
+      "people": 16,
+      "percent": 5
+    },
+    {
+      "id": "lending-credit",
+      "label": "Lending, credit and invoice finance",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Collateralised or fixed-term loans, lending desks or pools, netting and invoice financing.",
+      "people": 16,
+      "percent": 5
+    },
+    {
+      "id": "app-specific",
+      "label": "Application-specific logic only",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Wrote custom validators for their own domain without naming a general reusable contract.",
+      "people": 14,
+      "percent": 4
+    },
+    {
+      "id": "limited-or-no-use",
+      "label": "Used little or not at all",
+      "polarity": "neutral",
+      "group": "opinion",
+      "description": "Respondent did not integrate the library, used only a small part, or says they cannot judge it.",
+      "people": 13,
+      "percent": 4
+    },
+    {
+      "id": "sales-auctions",
+      "label": "Token sales, auctions and crowdfunding",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Launchpads, fixed-price or capped sales, Dutch and sealed-bid auctions, and goal-based crowdfunding with refunds.",
+      "people": 13,
+      "percent": 4
+    },
+    {
+      "id": "dex-pool-orders",
+      "label": "DEX pools, orders and swaps",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Liquidity pools, AMM, order and batch settlement, limit orders, swap policies and DEX adapters.",
+      "people": 13,
+      "percent": 4
+    },
+    {
+      "id": "merkle-distribution",
+      "label": "Merkle claim and airdrop distributor",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "One UTxO committing to many allocations, claimed by proof, often paying into vesting.",
+      "people": 12,
+      "percent": 4
+    },
+    {
+      "id": "marketplace-listing",
+      "label": "Marketplace and listing",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Listing, atomic swap, offer or secondary resale of assets, with fees.",
+      "people": 12,
+      "percent": 4
+    },
+    {
+      "id": "oracle",
+      "label": "Oracle and price feed",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Signed or reference-input price and data feeds with authenticity and freshness checks, including dispute-backed answers.",
+      "people": 11,
+      "percent": 3
+    },
+    {
+      "id": "recurring-payments",
+      "label": "Recurring payments and subscriptions",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Pull payments, payroll pots, subscriptions, direct debit and scheduled payment execution.",
+      "people": 10,
+      "percent": 3
+    },
+    {
+      "id": "timelock-inheritance-vault",
+      "label": "Timelock and inheritance vaults",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Simple timelock vaults and heartbeat-based inheritance vaults.",
+      "people": 6,
+      "percent": 2
+    },
+    {
+      "id": "share-vault",
+      "label": "Tokenized share vault",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Deposit-for-shares vaults, pooled vaults with share tokens and revenue-share vaults.",
+      "people": 6,
+      "percent": 2
+    },
+    {
+      "id": "dispute-governance",
+      "label": "Disputes, slashing and governance effects",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Bond slashing, DAO-settled disputes, governance-aware spenders and governor wiring.",
+      "people": 6,
+      "percent": 2
+    },
+    {
+      "id": "other-specialised",
+      "label": "Other specialised primitives",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "Staking credential validator, post-quantum signatures, on-chain linked list, fingerprinting, licensing and royalties.",
+      "people": 6,
+      "percent": 2
+    },
+    {
+      "id": "learning-curve",
+      "label": "Hard to learn or understand",
+      "polarity": "complaint",
+      "group": "opinion",
+      "description": "Understanding interfaces and integration took effort, or the respondent says they do not yet understand it well.",
+      "people": 5,
+      "percent": 2
+    },
+    {
+      "id": "pooled-savings",
+      "label": "Group pots and rotating savings",
+      "polarity": "request",
+      "group": "missing-contract",
+      "description": "ROSCA, mutual pool or shared-pot custody with contributions and round or voted payouts.",
+      "people": 5,
+      "percent": 2
+    }
+  ],
+  "bugs_and_doc_gaps": [
+    {
+      "id": "more-composition-examples",
+      "label": "More end-to-end integration examples wanted",
+      "polarity": "request",
+      "tool": "docs",
+      "description": "Worked examples and guides for composing ContractsLibrary validators with custom validators and MeshJS off-chain builders (datum/redeemer shapes, Settings as reference input, withdraw-0 composition, Preprod).",
+      "people": 110,
+      "percent": 34
+    },
+    {
+      "id": "none",
+      "label": "No bugs or gaps reported",
+      "polarity": "neutral",
+      "tool": "other",
+      "description": "Respondent says they hit no bugs, confusing APIs or doc gaps, and names no other issue. \"No bugs, but...\" answers are tagged by the issue instead.",
+      "people": 78,
+      "percent": 24
+    },
+    {
+      "id": "version-compatibility-unclear",
+      "label": "Version pairing and compatibility are unclear or manual",
+      "polarity": "request",
+      "tool": "ContractsLibrary",
+      "description": "Aiken, @contracts-library/meshjs and MeshJS core versions must be matched and pinned by hand; no compatibility table; pre-release, MeshJS 2.x peer requirement, npm tag confusion.",
+      "people": 46,
+      "percent": 14
+    },
+    {
+      "id": "builder-helper-gaps",
+      "label": "Missing or limited MeshJS builder helpers",
+      "polarity": "request",
+      "tool": "ContractsLibrary",
+      "description": "No datum decoders, reference-script or deploy helpers, stake part on lockParts, inline datum on spend, label parameter or multiple claims; some builder parameters are fixed or unexported, or the package was not installable.",
+      "people": 41,
+      "percent": 12
+    },
+    {
+      "id": "min-ada-default-too-low",
+      "label": "Builders lock too little ADA by default",
+      "polarity": "complaint",
+      "tool": "ContractsLibrary",
+      "description": "launchParts, walletMintParts, claimParts, lockParts and proposeParts use or keep 1.5 ADA, below the ledger minimum for real datums, so builds or later proposals fail.",
+      "people": 36,
+      "percent": 11
+    },
+    {
+      "id": "settings-not-in-blueprint",
+      "label": "Precompiled validators are missing from the project blueprint",
+      "polarity": "complaint",
+      "tool": "ContractsLibrary",
+      "description": "Settings (also wallet, treasury, vesting) validators ship precompiled in the npm package and are absent from plutus.json, so hashes are hard to find, inspect or verify.",
+      "people": 34,
+      "percent": 10
+    },
+    {
+      "id": "vesting-rules-underdocumented",
+      "label": "Vesting semantics and safety rules are surprising or underdocumented",
+      "polarity": "complaint",
+      "tool": "ContractsLibrary",
+      "description": "Locks are not validated on chain, Cancel returns vested but unclaimed funds, continuation outputs can be double-satisfied, identical locks collide, and boundary timing had to be read from source.",
+      "people": 27,
+      "percent": 8
+    },
+    {
+      "id": "meshjs-behaviour",
+      "label": "MeshJS bugs and confusing behaviour",
+      "polarity": "complaint",
+      "tool": "MeshJS",
+      "description": "UTxO caching, bogus Koios auth header, errors swallowed as empty UTxOs, cost models, cosign fee, v2 API changes, script hash mis-serialisation, dataHash mismatches.",
+      "people": 24,
+      "percent": 7
+    },
+    {
+      "id": "smart-wallet-footguns",
+      "label": "Smart wallet has safety and behaviour pitfalls",
+      "polarity": "complaint",
+      "tool": "ContractsLibrary",
+      "description": "Plain ADA sent to the wallet is stuck, empty depositors allow junk-token DoS, the allow-list checks change, no withdraw handler, and signer or spender rules are not obvious.",
+      "people": 23,
+      "percent": 7
+    },
+    {
+      "id": "init-version-pin-mismatch",
+      "label": "cardano-init pins mismatched library versions",
+      "polarity": "complaint",
+      "tool": "cardano-init",
+      "description": "The template pins the Aiken package at v0.1.0 while npm installs @contracts-library/meshjs 0.2.0, although both are meant to be bumped together (cardano-init#175).",
+      "people": 20,
+      "percent": 6
+    },
+    {
+      "id": "catalog-coverage-maturity",
+      "label": "Missing contracts or unclear maturity and discoverability",
+      "polarity": "request",
+      "tool": "ContractsLibrary",
+      "description": "No escrow or other wanted patterns, unclear which contracts exist or are production-ready versus experimental, code split across repos, pre-release and unaudited.",
+      "people": 20,
+      "percent": 6
+    },
+    {
+      "id": "settings-single-field-wrapper",
+      "label": "Typed Settings only accepts a single-field record",
+      "polarity": "complaint",
+      "tool": "ContractsLibrary",
+      "description": "settings_typed requires Constr(0, [_]); multi-field configs must be wrapped or use the untyped script, which is documented only in comments or not found, and fails without a clear error.",
+      "people": 19,
+      "percent": 6
+    },
+    {
+      "id": "script-credential-registration",
+      "label": "Script credential and reward account registration is underdocumented",
+      "polarity": "request",
+      "tool": "docs",
+      "description": "Withdraw-0 scripts must be registered before use (and not twice); script-credential authorization paths need clearer docs.",
+      "people": 18,
+      "percent": 5
+    },
+    {
+      "id": "tx-size-reference-scripts",
+      "label": "Inline scripts exceed the 16 KB transaction limit",
+      "polarity": "complaint",
+      "tool": "ContractsLibrary",
+      "description": "Composed smart wallet transactions overflow 16,384 bytes or are costly because builders attach scripts inline and give no CIP-33 reference-script helper.",
+      "people": 17,
+      "percent": 5
+    },
+    {
+      "id": "settings-update-lifecycle",
+      "label": "Settings propose/apply lifecycle is slow or surprising",
+      "polarity": "complaint",
+      "tool": "ContractsLibrary",
+      "description": "Changes, including emergency pause, need two transactions separated by the validity window even with zero delay; no close path or close warning; duplicate init not flagged.",
+      "people": 15,
+      "percent": 5
+    },
+    {
+      "id": "preprod-deploy-docs",
+      "label": "Devnet-to-Preprod deployment and environment setup is underdocumented",
+      "polarity": "request",
+      "tool": "docs",
+      "description": "No clear guide for providers, env variables, funding wallets, Preview versus Preprod default, or deploying to Preprod.",
+      "people": 14,
+      "percent": 4
+    },
+    {
+      "id": "provider-friction",
+      "label": "Provider, indexer and faucet friction",
+      "polarity": "complaint",
+      "tool": "providers",
+      "description": "Blockfrost signups closed or paid keys needed, Koios CORS and rate limits, faucet limits and errors, indexer differences and lag.",
+      "people": 13,
+      "percent": 4
+    },
+    {
+      "id": "opaque-validator-errors",
+      "label": "Validator and script failures give no useful reason",
+      "polarity": "complaint",
+      "tool": "ContractsLibrary",
+      "description": "Missing trace labels or unclear off-chain errors leave only \"evaluation failed\" or a script hash.",
+      "people": 10,
+      "percent": 3
+    },
+    {
+      "id": "dao-gaps",
+      "label": "DAO module builder and documentation gaps",
+      "polarity": "complaint",
+      "tool": "ContractsLibrary",
+      "description": "Proposal stake position cannot vote, poll output below min ADA, unregistered effect credential blocks ending polls, one validity interval per transaction, no decoders or test token.",
+      "people": 9,
+      "percent": 3
+    },
+    {
+      "id": "browser-bundling",
+      "label": "Browser, Vite and edge-runtime builds need workarounds",
+      "polarity": "complaint",
+      "tool": "MeshJS",
+      "description": "Vite duplicate @meshsdk/core, circular CommonJS crash, Node polyfills, libsodium WASM in Cloudflare Workers, case-sensitive filesystem.",
+      "people": 9,
+      "percent": 3
+    },
+    {
+      "id": "yaci-devnet",
+      "label": "Yaci DevKit devnet problems",
+      "polarity": "complaint",
+      "tool": "Yaci DevKit",
+      "description": "Short time horizon (TimeTranslationPastHorizon), no down command, stale or wrong indexer results, component download and setup trouble, awaitInclusion not working.",
+      "people": 9,
+      "percent": 3
+    },
+    {
+      "id": "cancel-recovery-time-bound",
+      "label": "cancelParts accepts a time the validator rejects",
+      "polarity": "complaint",
+      "tool": "ContractsLibrary",
+      "description": "The builder allows validFrom equal to recovery_time but the validator requires strictly greater, so the built cancel is refused.",
+      "people": 6,
+      "percent": 2
+    },
+    {
+      "id": "cardano-init-scaffold-defects",
+      "label": "Other cardano-init install and template defects",
+      "polarity": "complaint",
+      "tool": "cardano-init",
+      "description": "Windows install fails on tar, doctor passes when tests cannot run or exits 0 on missing deps, old Demeter domain, silently skipped e2e test, fixed 180 s TTL, MeshJS 1.9 in scaffold.",
+      "people": 6,
+      "percent": 2
+    },
+    {
+      "id": "aiken-toolchain",
+      "label": "Aiken language and toolchain friction",
+      "polarity": "complaint",
+      "tool": "Aiken",
+      "description": "Dependency downloads fail behind proxies, bytearray.push prepends, hand-built validity ranges hide bugs, module name clashes with stdlib.",
+      "people": 6,
+      "percent": 2
+    }
+  ],
+  "coding_agents": [
+    {
+      "id": "used-agent",
+      "label": "Used a coding agent",
+      "polarity": "neutral",
+      "group": "usage",
+      "description": "Said or clearly implied that a coding agent or AI assistant worked on the project.",
+      "people": 321,
+      "percent": 98
+    },
+    {
+      "id": "went-well",
+      "label": "It went well",
+      "polarity": "praise",
+      "group": "outcome",
+      "description": "Overall verdict positive, sometimes with a specific snag mentioned.",
+      "people": 296,
+      "percent": 90
+    },
+    {
+      "id": "agent-claude",
+      "label": "Claude or Claude Code",
+      "polarity": "neutral",
+      "group": "agent-named",
+      "description": "Claude, Claude Code or an Anthropic model.",
+      "people": 134,
+      "percent": 41
+    },
+    {
+      "id": "agents-md-helped",
+      "label": "Generated AGENTS.md / CLAUDE.md helped",
+      "polarity": "praise",
+      "group": "detail",
+      "description": "The generated instruction files gave the agent layout, commands and rules from the first prompt.",
+      "people": 120,
+      "percent": 37
+    },
+    {
+      "id": "build-test-loop",
+      "label": "One-command build and tests gave a feedback loop",
+      "polarity": "praise",
+      "group": "detail",
+      "description": "just build, just test, Justfile recipes and the Yaci devnet end-to-end test let agents check their own changes.",
+      "people": 108,
+      "percent": 33
+    },
+    {
+      "id": "clear-structure",
+      "label": "Clear project structure was easy to extend",
+      "polarity": "praise",
+      "group": "detail",
+      "description": "Predictable monorepo layout, worked example, spec folders and separation of on-chain, off-chain and devnet.",
+      "people": 86,
+      "percent": 26
+    },
+    {
+      "id": "interface-contract",
+      "label": "Blueprint and .env contract kept components separate",
+      "polarity": "praise",
+      "group": "detail",
+      "description": "The golden rules (blueprint/plutus.json as the on-chain/off-chain contract, .env as the connection seam, standalone components) stopped agents coupling or breaking components.",
+      "people": 70,
+      "percent": 21
+    },
+    {
+      "id": "human-verification",
+      "label": "Human review and real-network testing still needed",
+      "polarity": "neutral",
+      "group": "detail",
+      "description": "Agent output needed review, manual testing, real wallets or Preprod runs; some found bugs that passing tests missed.",
+      "people": 57,
+      "percent": 17
+    },
+    {
+      "id": "agent-codex",
+      "label": "OpenAI Codex",
+      "polarity": "neutral",
+      "group": "agent-named",
+      "description": "Codex, including ChatGPT Codex.",
+      "people": 33,
+      "percent": 10
+    },
+    {
+      "id": "devnet-env-friction",
+      "label": "Devnet, toolchain or environment friction",
+      "polarity": "complaint",
+      "group": "detail",
+      "description": "Yaci devnet start-up, faucet and port clashes, shared devnet killed by parallel agents, PATH, Windows, Rosetta and memory problems.",
+      "people": 30,
+      "percent": 9
+    },
+    {
+      "id": "stale-cardano-knowledge",
+      "label": "Agent got Cardano or SDK specifics wrong",
+      "polarity": "complaint",
+      "group": "detail",
+      "description": "Outdated or hallucinated Aiken and MeshJS syntax, validator edge cases, design flaws and Cardano quirks that needed docs or correction.",
+      "people": 18,
+      "percent": 5
+    },
+    {
+      "id": "cardano-dev-skills",
+      "label": "cardano-dev-skills pointer or plugin helped",
+      "polarity": "praise",
+      "group": "detail",
+      "description": "The linked skills gave current Cardano guidance and reduced guessing.",
+      "people": 15,
+      "percent": 5
+    },
+    {
+      "id": "helped-learning",
+      "label": "Agent helped newcomers understand Cardano",
+      "polarity": "praise",
+      "group": "detail",
+      "description": "Used to learn the structure, logic and Cardano concepts, not only to write code.",
+      "people": 15,
+      "percent": 5
+    },
+    {
+      "id": "mixed",
+      "label": "Mixed experience",
+      "polarity": "neutral",
+      "group": "outcome",
+      "description": "Helpful but with substantial trouble: rough start, time pressure, heavy guidance needed, unfinished steps or masked knowledge gaps.",
+      "people": 12,
+      "percent": 4
+    },
+    {
+      "id": "agent-gemini",
+      "label": "Gemini",
+      "polarity": "neutral",
+      "group": "agent-named",
+      "description": "Gemini, Gemini CLI or Gemini Neon.",
+      "people": 12,
+      "percent": 4
+    },
+    {
+      "id": "agents-md-stale-or-clashing",
+      "label": "AGENTS.md went stale, was too basic or clashed with rules",
+      "polarity": "complaint",
+      "group": "detail",
+      "description": "It kept describing the gift-card example after replacement, or forbade a root frontend/dev target that the hackathon or project needed.",
+      "people": 12,
+      "percent": 4
+    },
+    {
+      "id": "manual-wallet-keys",
+      "label": "Wallets, keys and preprod funding stayed manual or hard",
+      "polarity": "complaint",
+      "group": "detail",
+      "description": "Browser wallet signing, API keys, faucet funding and transaction submission needed a person or extra hand-holding.",
+      "people": 12,
+      "percent": 4
+    },
+    {
+      "id": "agent-other",
+      "label": "Other agents and orchestrators",
+      "polarity": "neutral",
+      "group": "agent-named",
+      "description": "Single mentions such as Astra, Meta AI, DeepSeek, Kimi, Junie, Emergent, Putri, Orca, Buzz and AgentsCommander.",
+      "people": 10,
+      "percent": 3
+    },
+    {
+      "id": "agent-antigravity",
+      "label": "Antigravity",
+      "polarity": "neutral",
+      "group": "agent-named",
+      "description": "Google Antigravity.",
+      "people": 9,
+      "percent": 3
+    },
+    {
+      "id": "agent-chatgpt",
+      "label": "ChatGPT",
+      "polarity": "neutral",
+      "group": "agent-named",
+      "description": "ChatGPT named separately from Codex.",
+      "people": 8,
+      "percent": 2
+    },
+    {
+      "id": "agent-muse",
+      "label": "Muse",
+      "polarity": "neutral",
+      "group": "agent-named",
+      "description": "Muse agent.",
+      "people": 7,
+      "percent": 2
+    },
+    {
+      "id": "unclear-usage",
+      "label": "Unclear whether an agent worked in the project",
+      "polarity": "neutral",
+      "group": "usage",
+      "description": "Blank or non-answers, chat-only assistance, or comments that do not say whether an agent was used.",
+      "people": 6,
+      "percent": 2
+    },
+    {
+      "id": "agent-opencode",
+      "label": "OpenCode",
+      "polarity": "neutral",
+      "group": "agent-named",
+      "description": "OpenCode.",
+      "people": 5,
+      "percent": 2
+    },
+    {
+      "id": "agent-cursor",
+      "label": "Cursor",
+      "polarity": "neutral",
+      "group": "agent-named",
+      "description": "Cursor editor or agent.",
+      "people": 4,
+      "percent": 1
+    },
+    {
+      "id": "thin-library-docs",
+      "label": "Thin ContractsLibrary or project docs",
+      "polarity": "complaint",
+      "group": "detail",
+      "description": "Agents had to read library source or spike to learn Settings datums and authorization, or needed more project documentation.",
+      "people": 4,
+      "percent": 1
+    },
+    {
+      "id": "second-agent-review",
+      "label": "A separate review or audit agent caught bugs",
+      "polarity": "praise",
+      "group": "detail",
+      "description": "A second agent or self-audit pass found design flaws or bugs that tests had not.",
+      "people": 4,
+      "percent": 1
+    },
+    {
+      "id": "agent-grok",
+      "label": "Grok",
+      "polarity": "neutral",
+      "group": "agent-named",
+      "description": "Grok or Grok Build CLI.",
+      "people": 2,
+      "percent": 1
+    },
+    {
+      "id": "did-not-use",
+      "label": "Did not use a coding agent",
+      "polarity": "neutral",
+      "group": "usage",
+      "description": "Answered that no coding agent was used.",
+      "people": 1,
+      "percent": 0
+    },
+    {
+      "id": "agent-cline",
+      "label": "Cline",
+      "polarity": "neutral",
+      "group": "agent-named",
+      "description": "Cline.",
+      "people": 1,
+      "percent": 0
+    }
+  ],
+  "onboarding_and_event": [
+    {
+      "id": "thanks-organisers",
+      "label": "Thanks and praise for the event and organisers",
+      "polarity": "praise",
+      "group": "hackathon",
+      "description": "General gratitude, well run, well organised, great or fun experience.",
+      "people": 137,
+      "percent": 42
+    },
+    {
+      "id": "tools-accelerated",
+      "label": "cardano-init and ContractsLibrary sped up the build",
+      "polarity": "praise",
+      "group": "other",
+      "description": "Scaffold, library contracts and devnet saved setup and wiring time and let teams focus on their protocol.",
+      "people": 82,
+      "percent": 25
+    },
+    {
+      "id": "submission-details",
+      "label": "Used the box for submission information",
+      "polarity": "neutral",
+      "group": "hackathon",
+      "description": "Repo, demo and pitch links, project descriptions, final-commit corrections and notes to judges.",
+      "people": 58,
+      "percent": 18
+    },
+    {
+      "id": "preprod-deployment",
+      "label": "Path from local devnet to Preprod deployment",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "Walkthrough from scaffold/Yaci to a public testnet: deploying, reference scripts, recording addresses and policy IDs, Preprod vs Preview.",
+      "people": 54,
+      "percent": 16
+    },
+    {
+      "id": "learning-first-time",
+      "label": "Learned Cardano or built a first Cardano app",
+      "polarity": "praise",
+      "group": "hackathon",
+      "description": "Newcomers gained confidence and understanding by shipping something.",
+      "people": 51,
+      "percent": 16
+    },
+    {
+      "id": "plans-to-continue",
+      "label": "Plans to keep building after the event",
+      "polarity": "neutral",
+      "group": "hackathon",
+      "description": "Intends to continue the project, seek audits, mainnet or pilots.",
+      "people": 46,
+      "percent": 14
+    },
+    {
+      "id": "frontend-wallets",
+      "label": "Browser frontend and CIP-30 wallet integration",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "Frontend starter, wallet connect, MeshJS in the browser with polyfills, signing flows and wallet quirks.",
+      "people": 40,
+      "percent": 12
+    },
+    {
+      "id": "providers-infra",
+      "label": "Choosing and configuring chain providers",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "Blockfrost shutdown, Demeter and Koios setup, CORS proxies, hiding API keys, rate limits and indexer lag.",
+      "people": 40,
+      "percent": 12
+    },
+    {
+      "id": "end-to-end-examples",
+      "label": "Complete end-to-end examples and reference apps",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "A full worked dApp from scaffold through validators, off-chain code, tests and deployment, beyond the gift card and single-contract demos.",
+      "people": 36,
+      "percent": 11
+    },
+    {
+      "id": "nothing-missing",
+      "label": "Nothing missing or no view",
+      "polarity": "neutral",
+      "group": "onboarding-missing",
+      "description": "Said none, did not know, or did not use the portal onboarding without naming a gap.",
+      "people": 32,
+      "percent": 10
+    },
+    {
+      "id": "eutxo-tx-design",
+      "label": "eUTxO modelling and transaction pitfalls",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "Datums and redeemers, multi-validator state, collateral, validity ranges, min-ADA, shared-UTxO contention and chaining.",
+      "people": 29,
+      "percent": 9
+    },
+    {
+      "id": "wallet-funding",
+      "label": "Wallet setup and getting test ADA",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "Creating testnet wallets, telling Preprod from Preview, faucet use and faucet limits.",
+      "people": 28,
+      "percent": 9
+    },
+    {
+      "id": "contractslibrary-requests",
+      "label": "Requests for ContractsLibrary",
+      "polarity": "request",
+      "group": "other",
+      "description": "Escrow, streaming, recurring payment and agent mandate contracts, audited 1.0, composition docs, bigger default deposits.",
+      "people": 28,
+      "percent": 9
+    },
+    {
+      "id": "security-testing",
+      "label": "Validator security and adversarial testing",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "Common attacks such as double satisfaction, negative and property tests, forged transactions, security checklists.",
+      "people": 21,
+      "percent": 6
+    },
+    {
+      "id": "advanced-topics",
+      "label": "Advanced and specialised topics",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "Oracles, keeper bots, governance, stake credentials on scripts, Hydra, DEX integration, x402, formal methods, agent wallets, KYC.",
+      "people": 21,
+      "percent": 6
+    },
+    {
+      "id": "cardano-fit",
+      "label": "Praise for Cardano and the eUTxO model",
+      "polarity": "praise",
+      "group": "other",
+      "description": "eUTxO suits escrow, financial protocols and agent spending limits; optimism about the ecosystem.",
+      "people": 21,
+      "percent": 6
+    },
+    {
+      "id": "platform-setup",
+      "label": "Windows, macOS and WSL setup help",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "Windows/WSL2 quickstart, Docker-free or hosted devnet, Apple Silicon Rosetta, running on small or mobile machines.",
+      "people": 19,
+      "percent": 6
+    },
+    {
+      "id": "filed-findings",
+      "label": "Friction logs and upstream issues offered",
+      "polarity": "neutral",
+      "group": "other",
+      "description": "Wrote DevEx notes, filed issues or offered fixes and pull requests.",
+      "people": 19,
+      "percent": 6
+    },
+    {
+      "id": "short-window-productive",
+      "label": "Much was achievable in a few days",
+      "polarity": "praise",
+      "group": "hackathon",
+      "description": "Three to four days (72-78 hours) felt enough to go from idea or scaffold to a deployed app, often solo.",
+      "people": 18,
+      "percent": 5
+    },
+    {
+      "id": "bugs-friction",
+      "label": "Bugs and tooling or infrastructure friction",
+      "polarity": "complaint",
+      "group": "other",
+      "description": "Version mismatches, Koios/Blockfrost/Mesh behaviour, devnet instability, min-ADA defaults in builders, browser bundling.",
+      "people": 18,
+      "percent": 5
+    },
+    {
+      "id": "debugging-guide",
+      "label": "Debugging and troubleshooting transaction errors",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "Reading node rejection reasons, telling rejected from expired or unindexed, common setup errors.",
+      "people": 17,
+      "percent": 5
+    },
+    {
+      "id": "beginner-material",
+      "label": "Simpler, visual or localised beginner material",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "Visual eUTxO explainers, EVM comparisons, beginner steps, Spanish guides and easier docs.",
+      "people": 17,
+      "percent": 5
+    },
+    {
+      "id": "cardano-init-requests",
+      "label": "Requests for cardano-init",
+      "polarity": "request",
+      "group": "other",
+      "description": "Frontend role, preprod/network option or deploy step, Windows and Intel Mac support, non-interactive use, toolchain checks.",
+      "people": 17,
+      "percent": 5
+    },
+    {
+      "id": "responsive-support",
+      "label": "Fast, active support on Discord",
+      "polarity": "praise",
+      "group": "hackathon",
+      "description": "Organisers, mentors and community answered questions quickly; reviewer feedback helped.",
+      "people": 16,
+      "percent": 5
+    },
+    {
+      "id": "format-requirements",
+      "label": "Format and requirements pushed real working products",
+      "polarity": "praise",
+      "group": "hackathon",
+      "description": "Scaffold as first commit, devnet end-to-end test, Preprod deployment, required tools and business focus over slides.",
+      "people": 16,
+      "percent": 5
+    },
+    {
+      "id": "contractslibrary-guides",
+      "label": "ContractsLibrary composition guides",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "How to integrate, embed and combine library modules, read Settings as a reference input, keep versions aligned.",
+      "people": 14,
+      "percent": 4
+    },
+    {
+      "id": "rules-forms-friction",
+      "label": "Rules, forms, deadlines and judging logistics",
+      "polarity": "complaint",
+      "group": "hackathon",
+      "description": "Unclear AGENTS.md rule, form questions not per role, late joins, missed kickoff link, deployment/repo constraints, library not fitting the brief, request to pitch in Spanish.",
+      "people": 11,
+      "percent": 3
+    },
+    {
+      "id": "ai-agents-on-cardano",
+      "label": "AI agents and Cardano",
+      "polarity": "neutral",
+      "group": "other",
+      "description": "AI made building accessible, or interest in agent payments and on-chain mandates for agents.",
+      "people": 11,
+      "percent": 3
+    },
+    {
+      "id": "ai-agent-workflows",
+      "label": "Guidance for building with AI coding agents",
+      "polarity": "request",
+      "group": "onboarding-missing",
+      "description": "AGENTS.md and skills workflows, non-interactive setup for autonomous agents, an onboarding agent.",
+      "people": 8,
+      "percent": 2
+    },
+    {
+      "id": "more-opportunities",
+      "label": "Wants more events and follow-up support",
+      "polarity": "request",
+      "group": "hackathon",
+      "description": "More editions, continued support for projects, partnerships and ways to stay involved.",
+      "people": 4,
+      "percent": 1
+    },
+    {
+      "id": "timing-pressure",
+      "label": "Too short, intense or awkwardly timed",
+      "polarity": "complaint",
+      "group": "hackathon",
+      "description": "Pressure from the three-day sprint, early or weekday start, wish for longer sprints.",
+      "people": 3,
+      "percent": 1
+    }
+  ]
+}

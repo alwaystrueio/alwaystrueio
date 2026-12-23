@@ -1,0 +1,598 @@
+{
+  "event": {
+    "name": "Cardano DevX Hackathon",
+    "hacking_phase": "2026-12-10T12:00Z to 2026-12-13T18:00Z",
+    "business_phase": "14-15 December 2026",
+    "winners_announced": "2026-12-22",
+    "prize_pool_usd": 20000
+  },
+  "funnel": [
+    {
+      "stage": "Luma registrations (sold out)",
+      "count": 1000
+    },
+    {
+      "stage": "Kickoff form responses",
+      "count": 388
+    },
+    {
+      "stage": "Team repositories registered",
+      "count": 334
+    },
+    {
+      "stage": "Public entries with code at the deadline",
+      "count": 314
+    },
+    {
+      "stage": "Passed build, test and new-work checks",
+      "count": 238
+    },
+    {
+      "stage": "Shortlisted",
+      "count": 25
+    },
+    {
+      "stage": "Winners",
+      "count": 3
+    }
+  ],
+  "survey": {
+    "responses": 348,
+    "people": 328,
+    "team_names_approx": 267,
+    "recommend": {
+      "building on Cardano": {
+        "n": 327,
+        "mean": 8.53,
+        "median": 8,
+        "promoters": 151,
+        "passives": 167,
+        "detractors": 9,
+        "nps": 43,
+        "dist": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 2,
+          "6": 6,
+          "7": 28,
+          "8": 139,
+          "9": 78,
+          "10": 73
+        }
+      },
+      "cardano-init": {
+        "n": 328,
+        "mean": 8.7,
+        "median": 9.0,
+        "promoters": 184,
+        "passives": 135,
+        "detractors": 9,
+        "nps": 53,
+        "dist": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 3,
+          "6": 6,
+          "7": 27,
+          "8": 108,
+          "9": 91,
+          "10": 93
+        }
+      },
+      "ContractsLibrary": {
+        "n": 328,
+        "mean": 8.31,
+        "median": 8.0,
+        "promoters": 138,
+        "passives": 177,
+        "detractors": 13,
+        "nps": 38,
+        "dist": {
+          "0": 0,
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 6,
+          "6": 6,
+          "7": 54,
+          "8": 123,
+          "9": 84,
+          "10": 54
+        }
+      },
+      "Developer Portal onboarding": {
+        "n": 160,
+        "mean": 8.5,
+        "median": 8.0,
+        "promoters": 77,
+        "passives": 77,
+        "detractors": 6,
+        "nps": 44,
+        "dist": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 2,
+          "6": 4,
+          "7": 22,
+          "8": 55,
+          "9": 38,
+          "10": 39
+        }
+      }
+    },
+    "recommend_one_vote_per_team": {
+      "building on Cardano": {
+        "mean": 8.54,
+        "nps": 42
+      },
+      "cardano-init": {
+        "mean": 8.68,
+        "nps": 53
+      },
+      "ContractsLibrary": {
+        "mean": 8.3,
+        "nps": 36
+      },
+      "Developer Portal onboarding": {
+        "mean": 8.52,
+        "nps": 46
+      }
+    },
+    "compared_with_other_ecosystems": {
+      "About the same": 108,
+      "Harder": 89,
+      "Easier": 59,
+      "I have nothing to compare it with / I don't know": 51,
+      "Much easier": 18,
+      "Much harder": 3
+    },
+    "keep_building": {
+      "Yes, this project": 259,
+      "Maybe": 49,
+      "Yes, a different project": 18,
+      "No (please say why in the next question)": 2
+    },
+    "cardano_init_mode": {
+      "One-shot": 210,
+      "Guided": 63,
+      "Both": 55
+    },
+    "dependency_doctor": {
+      "I never needed it": 176,
+      "Yes, it flagged the problem and suggested the right fix": 92,
+      "I didn't know it existed": 39,
+      "It flagged the problem but the fix didn't help": 21
+    },
+    "scaffold_fit_1_to_5": {
+      "4": 203,
+      "5": 91,
+      "3": 29,
+      "2": 3,
+      "1": 2
+    },
+    "score_breakdowns": {
+      "cardano score by vs_other": {
+        "About the same": {
+          "n": 108,
+          "mean": 8.45,
+          "nps": 41
+        },
+        "Easier": {
+          "n": 59,
+          "mean": 9.05,
+          "nps": 68
+        },
+        "I have nothing to compare it with / I don't know": {
+          "n": 51,
+          "mean": 8.61,
+          "nps": 47
+        },
+        "Harder": {
+          "n": 88,
+          "mean": 8.12,
+          "nps": 25
+        },
+        "Much harder": {
+          "n": 3,
+          "mean": 8,
+          "nps": 0
+        },
+        "Much easier": {
+          "n": 18,
+          "mean": 9.17,
+          "nps": 67
+        }
+      },
+      "cardano score by keep": {
+        "Yes, this project": {
+          "n": 258,
+          "mean": 8.6,
+          "nps": 47
+        },
+        "Maybe": {
+          "n": 49,
+          "mean": 8.1,
+          "nps": 24
+        },
+        "Yes, a different project": {
+          "n": 18,
+          "mean": 8.89,
+          "nps": 56
+        },
+        "No (please say why in the next question)": {
+          "n": 2,
+          "mean": 6.5,
+          "nps": -50
+        }
+      },
+      "init score by mode": {
+        "One-shot": {
+          "n": 210,
+          "mean": 8.62,
+          "nps": 50
+        },
+        "Guided": {
+          "n": 63,
+          "mean": 8.81,
+          "nps": 57
+        },
+        "Both": {
+          "n": 55,
+          "mean": 8.85,
+          "nps": 62
+        }
+      },
+      "init score by doctor": {
+        "I never needed it": {
+          "n": 176,
+          "mean": 8.59,
+          "nps": 48
+        },
+        "It flagged the problem but the fix didn't help": {
+          "n": 21,
+          "mean": 8.29,
+          "nps": 33
+        },
+        "Yes, it flagged the problem and suggested the right fix": {
+          "n": 92,
+          "mean": 9.07,
+          "nps": 74
+        },
+        "I didn't know it existed": {
+          "n": 39,
+          "mean": 8.54,
+          "nps": 41
+        }
+      },
+      "init score by fit": {
+        "5": {
+          "n": 91,
+          "mean": 9.42,
+          "nps": 88
+        },
+        "4": {
+          "n": 203,
+          "mean": 8.45,
+          "nps": 41
+        },
+        "3": {
+          "n": 29,
+          "mean": 8.31,
+          "nps": 34
+        },
+        "2": {
+          "n": 3,
+          "mean": 9,
+          "nps": 67
+        },
+        "1": {
+          "n": 2,
+          "mean": 6,
+          "nps": -50
+        }
+      }
+    }
+  },
+  "cross_question_issues": [
+    {
+      "issue": "Clearer docs and worked end-to-end examples",
+      "people": 174,
+      "percent": 53
+    },
+    {
+      "issue": "Local devnet, Windows and platform setup",
+      "people": 132,
+      "percent": 40
+    },
+    {
+      "issue": "Browser frontend, bundling and wallet connection",
+      "people": 119,
+      "percent": 36
+    },
+    {
+      "issue": "Getting from local devnet to preprod",
+      "people": 111,
+      "percent": 34
+    },
+    {
+      "issue": "Chain data providers and API keys",
+      "people": 106,
+      "percent": 32
+    },
+    {
+      "issue": "Mismatched or hand-pinned package versions",
+      "people": 104,
+      "percent": 32
+    },
+    {
+      "issue": "Opaque errors and hard debugging",
+      "people": 80,
+      "percent": 24
+    },
+    {
+      "issue": "Learning eUTxO and transaction rules",
+      "people": 72,
+      "percent": 22
+    }
+  ],
+  "projects": {
+    "scope_314": "all public entries with code at the deadline",
+    "scope_239": "entries that got the fuller technical check",
+    "commits_after_scaffold": {
+      "total": 14385,
+      "median_per_entry": 24.0
+    },
+    "pushes_during_event": 10660,
+    "pushes_by_hour": {
+      "2026-12-10T12:00Z": 104,
+      "2026-12-10T13:00Z": 131,
+      "2026-12-10T14:00Z": 174,
+      "2026-12-10T15:00Z": 151,
+      "2026-12-10T16:00Z": 182,
+      "2026-12-10T17:00Z": 209,
+      "2026-12-10T18:00Z": 193,
+      "2026-12-10T19:00Z": 230,
+      "2026-12-10T20:00Z": 184,
+      "2026-12-10T21:00Z": 179,
+      "2026-12-10T22:00Z": 142,
+      "2026-12-10T23:00Z": 178,
+      "2026-12-11T00:00Z": 162,
+      "2026-12-11T01:00Z": 98,
+      "2026-12-11T02:00Z": 102,
+      "2026-12-11T03:00Z": 120,
+      "2026-12-11T04:00Z": 122,
+      "2026-12-11T05:00Z": 114,
+      "2026-12-11T06:00Z": 100,
+      "2026-12-11T07:00Z": 70,
+      "2026-12-11T08:00Z": 104,
+      "2026-12-11T09:00Z": 95,
+      "2026-12-11T10:00Z": 148,
+      "2026-12-11T11:00Z": 117,
+      "2026-12-11T12:00Z": 133,
+      "2026-12-11T13:00Z": 187,
+      "2026-12-11T14:00Z": 181,
+      "2026-12-11T15:00Z": 159,
+      "2026-12-11T16:00Z": 165,
+      "2026-12-11T17:00Z": 157,
+      "2026-12-11T18:00Z": 136,
+      "2026-12-11T19:00Z": 135,
+      "2026-12-11T20:00Z": 142,
+      "2026-12-11T21:00Z": 144,
+      "2026-12-11T22:00Z": 172,
+      "2026-12-11T23:00Z": 143,
+      "2026-12-12T00:00Z": 109,
+      "2026-12-12T01:00Z": 117,
+      "2026-12-12T02:00Z": 116,
+      "2026-12-12T03:00Z": 80,
+      "2026-12-12T04:00Z": 80,
+      "2026-12-12T05:00Z": 83,
+      "2026-12-12T06:00Z": 92,
+      "2026-12-12T07:00Z": 107,
+      "2026-12-12T08:00Z": 62,
+      "2026-12-12T09:00Z": 85,
+      "2026-12-12T10:00Z": 74,
+      "2026-12-12T11:00Z": 69,
+      "2026-12-12T12:00Z": 100,
+      "2026-12-12T13:00Z": 103,
+      "2026-12-12T14:00Z": 113,
+      "2026-12-12T15:00Z": 164,
+      "2026-12-12T16:00Z": 204,
+      "2026-12-12T17:00Z": 198,
+      "2026-12-12T18:00Z": 133,
+      "2026-12-12T19:00Z": 257,
+      "2026-12-12T20:00Z": 197,
+      "2026-12-12T21:00Z": 189,
+      "2026-12-12T22:00Z": 159,
+      "2026-12-12T23:00Z": 114,
+      "2026-12-13T00:00Z": 102,
+      "2026-12-13T01:00Z": 96,
+      "2026-12-13T02:00Z": 101,
+      "2026-12-13T03:00Z": 103,
+      "2026-12-13T04:00Z": 64,
+      "2026-12-13T05:00Z": 78,
+      "2026-12-13T06:00Z": 71,
+      "2026-12-13T07:00Z": 105,
+      "2026-12-13T08:00Z": 109,
+      "2026-12-13T09:00Z": 118,
+      "2026-12-13T10:00Z": 118,
+      "2026-12-13T11:00Z": 132,
+      "2026-12-13T12:00Z": 142,
+      "2026-12-13T13:00Z": 198,
+      "2026-12-13T14:00Z": 240,
+      "2026-12-13T15:00Z": 187,
+      "2026-12-13T16:00Z": 192,
+      "2026-12-13T17:00Z": 236
+    },
+    "tests_in_repositories": {
+      "total": 65509,
+      "median": 98.0
+    },
+    "entries_with_zero_tests": 5,
+    "new_lines": {
+      "total": 3492818,
+      "median": 6807.0
+    },
+    "contracts_library": {
+      "imported_in_team_code": 257,
+      "percent": 82,
+      "on_chain": 238,
+      "off_chain": 217,
+      "modules_on_chain": {
+        "settings": 147,
+        "authorization": 115,
+        "vesting": 94,
+        "smart_wallet": 80,
+        "withdraw_zero": 43,
+        "dao": 20,
+        "event_triggered": 6,
+        "upgradeability": 4
+      }
+    },
+    "preprod_of_239": {
+      "all_listed_ids_found": 141,
+      "some_found": 68,
+      "none_found": 5,
+      "none_listed": 24,
+      "could_not_check": 1
+    },
+    "hosted_site_loaded_of_239": 149,
+    "stack_of_239": {
+      "devnet": {
+        "Yaci DevKit": 236
+      },
+      "frontend": {
+        "React": 173,
+        "Vite": 166,
+        "Next.js": 37,
+        "Vue": 2
+      },
+      "off_chain": {
+        "MeshJS": 237,
+        "ContractsLibrary (MeshJS)": 207,
+        "Tx3": 5,
+        "Lucid Evolution": 3,
+        "Evolution SDK": 2,
+        "PyCardano": 1
+      },
+      "on_chain": {
+        "Aiken": 239
+      }
+    }
+  },
+  "project_categories": [
+    {
+      "label": "Escrow and milestones",
+      "description": "Client-freelancer, grant, order, rental and work escrows with release, refund, review windows and arbiters; includes attestation-gated and optimistic-release variants.",
+      "projects": 29,
+      "percent": 12
+    },
+    {
+      "label": "Payroll and streaming payments",
+      "description": "Salary streams or vesting-based payroll with claim, cancel, pause and fees. Variants include treasury-funded streams, CSV batch runs, earned-wage advances and payslip markets.",
+      "projects": 22,
+      "percent": 9
+    },
+    {
+      "label": "Team, DAO and business treasuries",
+      "description": "Multisig or policy-enforced treasuries with allow-lists, period caps, approvals, DAO votes and audit receipts, mostly on the ContractsLibrary smart wallet.",
+      "projects": 20,
+      "percent": 8
+    },
+    {
+      "label": "AI agent wallets and spending mandates",
+      "description": "Smart wallets or validators that bound what an agent key may spend: caps, allow-lists, expiry, co-sign and kill switch, often with MCP servers and x402 payments.",
+      "projects": 20,
+      "percent": 8
+    },
+    {
+      "label": "Trading, derivatives and prediction markets",
+      "description": "Options, prediction and oracle markets, batch auctions, OTC and block desks, liquidity pools, bonding and trading vaults or bots.",
+      "projects": 20,
+      "percent": 8
+    },
+    {
+      "label": "Payments, subscriptions and billing",
+      "description": "Pull or direct-debit subscriptions, merchant payment desks, split invoicing, netting, cards, waterfalls and pay links.",
+      "projects": 18,
+      "percent": 8
+    },
+    {
+      "label": "Other",
+      "description": "Ticketing, loyalty, social, games and draws, naming, proof of funds, music, keeper infrastructure, security tooling and a simulator.",
+      "projects": 18,
+      "percent": 8
+    },
+    {
+      "label": "Token and grant vesting",
+      "description": "Linear or conditional vesting of ADA and tokens for teams, grantees and employees. Many are thin wrappers around the ContractsLibrary validator; variants add milestones, pause or score gates, stock options and receipts.",
+      "projects": 17,
+      "percent": 7
+    },
+    {
+      "label": "Reward and incentive campaigns",
+      "description": "Sponsors fund a budget that participants claim, often via Merkle roots and into vesting. Covers liquidity and loyalty incentives, airdrops and on-chain condition rewards.",
+      "projects": 14,
+      "percent": 6
+    },
+    {
+      "label": "Token launches and crowdfunding",
+      "description": "Anti-rug launchpads, fixed-price or Dutch sales with vested allocations, and goal-based or investment crowdfunding and donations.",
+      "projects": 13,
+      "percent": 5
+    },
+    {
+      "label": "Lending, credit and invoice finance",
+      "description": "Collateralised lending, invoice factoring, supplier credit, buy-now-pay-later, covenant loans and a lending circuit breaker.",
+      "projects": 13,
+      "percent": 5
+    },
+    {
+      "label": "Savings circles and mutual cover",
+      "description": "ROSCA-style rotating savings (tanda, arisan, stokvel, chama, gameya), savings goals, community mutual insurance and crop cover.",
+      "projects": 11,
+      "percent": 5
+    },
+    {
+      "label": "Tradable vesting and claim positions",
+      "description": "Make a vesting stream or future payout transferable through an NFT, key or claim token, usually with a fixed-price market so holders can sell early.",
+      "projects": 8,
+      "percent": 3
+    },
+    {
+      "label": "Real-world asset tokenization",
+      "description": "Issuer toolkits, asset state registries, leases, revenue-share notes and real-estate or construction funds.",
+      "projects": 6,
+      "percent": 3
+    },
+    {
+      "label": "Personal custody, inheritance and protection",
+      "description": "Dead-man switches and inheritance, family guardian wallets, emergency and post-quantum vaults and a stablecoin depeg guard.",
+      "projects": 6,
+      "percent": 3
+    },
+    {
+      "label": "Yield, staking and pooled vaults",
+      "description": "Stake optimisation, tranche and tokenized yield vaults and an index fund.",
+      "projects": 4,
+      "percent": 2
+    }
+  ],
+  "project_tags": {
+    "ai-agents": 31,
+    "stablecoins": 30,
+    "rwa": 12,
+    "staking-rewards": 11,
+    "dao-treasury": 31,
+    "privacy": 3
+  }
+}

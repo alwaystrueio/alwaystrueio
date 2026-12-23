@@ -10,6 +10,13 @@ export const SIGNUP_URL: string | null = "https://luma.com/nbz5nwo6";
 export const DISCORD_URL = "https://discord.gg/DFQgWhMYmy";
 
 /**
+ * The public archive of every submission: each repository forked at the
+ * deadline, with the judged commit tagged in the fork.
+ */
+export const SUBMISSIONS_INDEX_URL =
+  "https://github.com/cardano-devx-hackathon/submissions-index";
+
+/**
  * The two Google Forms teams fill in. While a URL is null the schedule names
  * the form without linking it.
  */
@@ -45,21 +52,29 @@ export const PRIZES = [
 
 /**
  * The winning projects, in prize order: WINNERS[i] takes PRIZES[i]. The
- * tagline is the one-line product; the note is the judges' reasoning.
+ * tagline is the one-line product; the note is the judges' reasoning. The
+ * demo is the hosted app, checked before each publish; set it to null if it
+ * stops loading rather than link a broken page.
  */
 export const WINNERS = [
   {
     name: "YieldLoan",
+    code: "https://github.com/markolazic01/coredano",
+    demo: "https://coredano.onrender.com/" as string | null,
     tagline: "Lending where staking rewards replace interest.",
     note: "YieldLoan is a new kind of lending that couldn't be built on most chains. Staking rewards replace interest, with no liquidation. A great Cardano-first project that solves a real problem. Plus, it fills the lending gap AlphaGrowth lists, and its engineering was among the strongest in the competition.",
   },
   {
     name: "Meridian",
+    code: "https://github.com/jfiora/meridian",
+    demo: "https://app.joinmeridian.xyz" as string | null,
     tagline: "Revenue-share notes only verified investors can hold.",
     note: "The most complete real-world-asset build. Revenue-share notes as CIP-113 tokens only verified investors can hold, with careful on-chain servicing (no double claims, a 1.10x cap, a vested reserve). This product replicates a successful business that eventually failed its users because their money was held by a bank that could move it, instead of enforcing liquidity on-chain.",
   },
   {
     name: "CAOption",
+    code: "https://github.com/tuantqse90/caoption",
+    demo: "https://caoption.nerfdev.com" as string | null,
     tagline: "Cardano's first working binary options market.",
     note: "Cardano's first working binary options market, where AlphaGrowth found none that satisfied their conditions. It handles eUTxO's shared-vault problem with a full reserve at open and a separate path for settling one position. Some aspects, like the oracle, need improvement, but its engineering is good overall. We know this product makes money in other ecosystems, and we believe it can make money on Cardano as well.",
   },
