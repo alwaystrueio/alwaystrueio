@@ -46,7 +46,6 @@ const stage = (name: string) => stats.funnel.find((s) => s.stage.startsWith(name
 
 const REGISTRATIONS = stage("Luma");
 const KICKOFF_FORMS = stage("Kickoff");
-const SIGN_UPS = REGISTRANTS.sign_ups;
 const REPOS = stage("Team repositories");
 const ENTRIES = stage("Public entries");
 const PASSED = stage("Passed");
@@ -203,8 +202,8 @@ function Hero() {
           ContractsLibrary, our contract library. Then {PEOPLE} participants
           rated the tools and told us exactly what worked and what got in the
           way. AlwaysTrue ran the event for {HACKATHON.sponsor}; registration
-          drew {formatCount(SIGN_UPS)} sign-ups for{" "}
-          {formatCount(REGISTRATIONS)} places. This is the full report.
+          filled all {formatCount(REGISTRATIONS)} places. This is the full
+          report.
         </p>
 
         <StatGrid className="mt-14 lg:mt-20">
@@ -255,7 +254,7 @@ function Glance() {
   const points = [
     {
       title: "Demand exceeded the plan.",
-      body: `${formatCount(SIGN_UPS)} people signed up for ${formatCount(REGISTRATIONS)} places, and ${NEVER_CARDANO}% of those approved had never built on Cardano. Once registration closed, teams joined by sending the kickoff form directly. ${REPOS} team repositories were registered and ${ENTRIES} had public code at the deadline.`,
+      body: `All ${formatCount(REGISTRATIONS)} places on Luma were taken, and ${NEVER_CARDANO}% of those approved had never built on Cardano. Once registration closed, teams joined by sending the kickoff form directly. ${REPOS} team repositories were registered and ${ENTRIES} had public code at the deadline.`,
     },
     {
       title: "Teams shipped working software.",
@@ -436,12 +435,7 @@ function Participation() {
       }
     >
       <SubHeading note="Luma per person · kickoff per team">Interest</SubHeading>
-      <StatGrid className="lg:!grid-cols-3">
-        <StatTile
-          label="Luma sign-ups"
-          value={formatCount(SIGN_UPS)}
-          note="One per person, team members included, between 18 November and 12 December."
-        />
+      <StatGrid className="lg:!grid-cols-2">
         <StatTile
           label="Approved people"
           value={formatCount(REGISTRATIONS)}
