@@ -28,6 +28,7 @@ import {
 import {
   PEOPLE,
   PUSHES_BY_HOUR,
+  REGISTRANTS,
   SCORES,
   formatCount,
   formatNps,
@@ -45,6 +46,7 @@ const stage = (name: string) => stats.funnel.find((s) => s.stage.startsWith(name
 
 const REGISTRATIONS = stage("Luma");
 const KICKOFF_FORMS = stage("Kickoff");
+const SIGN_UPS = REGISTRANTS.sign_ups;
 const REPOS = stage("Team repositories");
 const ENTRIES = stage("Public entries");
 const PASSED = stage("Passed");
@@ -58,6 +60,18 @@ const KEEP_THIS = S.keep_building["Yes, this project"];
 const KEEP_OTHER = S.keep_building["Yes, a different project"];
 const FIT_4_5 = S.scaffold_fit_1_to_5["4"] + S.scaffold_fit_1_to_5["5"];
 const DOCTOR_RIGHT = S.dependency_doctor["Yes, it flagged the problem and suggested the right fix"];
+const R = REGISTRANTS;
+const pctOf = (n: number, total: number) => Math.round((n / total) * 100);
+const CHAINS = R.chains_built_on;
+const NEVER_CARDANO = pctOf(CHAINS.n - CHAINS.answers.Cardano, CHAINS.n);
+const NEW_TO_CHAINS = pctOf(CHAINS.answers["None (new to blockchain)"], CHAINS.n);
+const MATCHED = R.submitters_matched;
+const YEARS = R.years_experience;
+const OVER_5_YEARS = pctOf(
+  YEARS.buckets["6–10"] + YEARS.buckets["11–20"] + YEARS.buckets["Over 20"],
+  YEARS.n,
+);
+const LANGS = R.languages;
 const DOCTOR_FLAGGED = DOCTOR_RIGHT + S.dependency_doctor["It flagged the problem but the fix didn't help"];
 
 const agentTheme = (id: string) => themesOf("coding_agents").find((t) => t.id === id)!;
@@ -128,6 +142,7 @@ const CONTENTS = [
   ["winners", "Winners"],
   ["how-we-ran-it", "How we ran it"],
   ["participation", "Participation"],
+  ["who-signed-up", "Who signed up"],
   ["building-on-cardano", "Building on Cardano"],
   ["what-builders-need", "What builders need next"],
   ["reading-the-numbers", "Reading the numbers"],
@@ -149,6 +164,7 @@ export default function HackathonResultsPage() {
         <Winners />
         <HowWeRanIt />
         <Participation />
+        <WhoSignedUp />
         <BuildingOnCardano />
         <WhatBuildersNeed />
         <ReadingTheNumbers />
@@ -187,7 +203,8 @@ function Hero() {
           ContractsLibrary, our contract library. Then {PEOPLE} participants
           rated the tools and told us exactly what worked and what got in the
           way. AlwaysTrue ran the event for {HACKATHON.sponsor}; registration
-          sold out at {formatCount(REGISTRATIONS)}. This is the full report.
+          drew {formatCount(SIGN_UPS)} sign-ups for{" "}
+          {formatCount(REGISTRATIONS)} places. This is the full report.
         </p>
 
         <StatGrid className="mt-14 lg:mt-20">
@@ -238,7 +255,7 @@ function Glance() {
   const points = [
     {
       title: "Demand exceeded the plan.",
-      body: `Luma registration sold out at ${formatCount(REGISTRATIONS)}; after that, teams joined by sending the kickoff form directly. ${REPOS} team repositories were registered and ${ENTRIES} had public code at the deadline.`,
+      body: `${formatCount(SIGN_UPS)} people signed up for ${formatCount(REGISTRATIONS)} places, and ${NEVER_CARDANO}% of those approved had never built on Cardano. Once registration closed, teams joined by sending the kickoff form directly. ${REPOS} team repositories were registered and ${ENTRIES} had public code at the deadline.`,
     },
     {
       title: "Teams shipped working software.",
@@ -411,24 +428,30 @@ function Participation() {
       title="More teams than we planned for."
       intro={
         <p>
-          Interest and entries are counted differently: people on Luma and form
-          submissions at kickoff, then team repositories. Only the entry
+          The figures count different things. Luma counts people: everyone
+          signed up individually, team members included. The kickoff form was
+          sent once per team. Entries are team repositories, and only those
           figures are subsets of one another.
         </p>
       }
     >
-      <SubHeading note="People and forms">Interest</SubHeading>
-      <StatGrid className="lg:!grid-cols-2">
+      <SubHeading note="Luma per person · kickoff per team">Interest</SubHeading>
+      <StatGrid className="lg:!grid-cols-3">
         <StatTile
-          label="Luma registrations"
+          label="Luma sign-ups"
+          value={formatCount(SIGN_UPS)}
+          note="One per person, team members included, between 18 November and 12 December."
+        />
+        <StatTile
+          label="Approved people"
           value={formatCount(REGISTRATIONS)}
-          note="Registration sold out; later teams joined through the kickoff form."
+          note="Every place was taken; later teams joined through the kickoff form."
           accent
         />
         <StatTile
           label="Kickoff form responses"
           value={formatCount(KICKOFF_FORMS)}
-          note="From 348 distinct contact emails, including resubmissions and invalid links."
+          note="One per team, sent by a team contact. From 348 distinct emails, including resubmissions and invalid links."
         />
       </StatGrid>
 
@@ -448,6 +471,143 @@ function Participation() {
           </li>
         ))}
       </ol>
+    </ReportSection>
+  );
+}
+
+function WhoSignedUp() {
+  const chains = Object.entries(CHAINS.answers).map(([label, value]) => ({ label, value }));
+  const years = Object.entries(YEARS.buckets).map(([label, value]) => ({
+    label: label === "Under 1" ? "Under 1 year" : `${label} years`,
+    value,
+  }));
+  const languages = Object.entries(LANGS.answers).map(([label, value]) => ({ label, value }));
+  const compare = [
+    ["Never built on Cardano", MATCHED.percent.never_built_on_cardano],
+    ["New to blockchain", MATCHED.percent.new_to_blockchain],
+    ["Built on Ethereum or EVM chains", MATCHED.percent.ethereum_evm],
+    ["Built on Solana", MATCHED.percent.solana],
+  ] as const;
+  return (
+    <ReportSection
+      id="who-signed-up"
+      eyebrow="Who signed up"
+      title="Most had never built on Cardano."
+      intro={
+        <p>
+          From the Luma registration form, answered by the{" "}
+          {formatCount(CHAINS.n)} approved people before the event started.
+          The answers are self-reported and partly free text, so read them as
+          a rough profile of the field, not as precise figures. They describe
+          everyone who got a place, not only the {PEOPLE} who answered the
+          survey.
+        </p>
+      }
+    >
+      <StatGrid className="mt-14">
+        <StatTile
+          label="Never built on Cardano"
+          value={`${NEVER_CARDANO}%`}
+          note={`${Math.round(MATCHED.percent.never_built_on_cardano.submitted)}% of those who went on to submit.`}
+          accent
+        />
+        <StatTile
+          label="New to blockchain"
+          value={`${NEW_TO_CHAINS}%`}
+          note={`Had never built on any chain. ${Math.round(MATCHED.percent.new_to_blockchain.submitted)}% of those who submitted.`}
+        />
+        <StatTile
+          label="Median experience"
+          value={`${YEARS.median} yrs`}
+          note={`Professional, of ${YEARS.n} usable answers. ${OVER_5_YEARS}% had more than 5 years.`}
+        />
+        <StatTile
+          label="Named Aiken"
+          value={`${pctOf(LANGS.answers.Aiken, LANGS.n)}%`}
+          note={`${LANGS.answers.Aiken} of ${LANGS.n} who listed languages. All ${CHECKED} checked entries have Aiken contracts.`}
+        />
+      </StatGrid>
+
+      <div className="grid gap-x-12 lg:grid-cols-2">
+        <div>
+          <SubHeading note={`${formatCount(CHAINS.n)} people · several allowed`}>
+            Chains they had built on
+          </SubHeading>
+          <BarList rows={chains} total={CHAINS.n} />
+        </div>
+        <div>
+          <SubHeading note={`${YEARS.n} answers`}>Professional experience</SubHeading>
+          <BarList tone="teal" rows={years} total={YEARS.n} />
+          <p className="mt-4 text-sm text-muted">
+            Answers given in months count as under a year.
+          </p>
+        </div>
+      </div>
+
+      <SubHeading note={`${MATCHED.n} matched to a submission`}>
+        Those who went on to submit
+      </SubHeading>
+      <div className="grid gap-x-12 gap-y-6 lg:grid-cols-2 lg:items-start">
+        <table className="w-full border-y border-line text-left text-sm">
+          <thead>
+            <tr className="border-b border-line">
+              <th scope="col" className="py-3 pr-4 font-normal">
+                <span className="sr-only">Background</span>
+              </th>
+              <th scope="col" className="label py-3 pr-4 text-right font-normal">
+                All approved
+              </th>
+              <th scope="col" className="label py-3 text-right font-normal">
+                Submitted
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {compare.map(([label, p]) => (
+              <tr key={label}>
+                <th scope="row" className="py-3 pr-4 font-normal text-bone">
+                  {label}
+                </th>
+                <td className="py-3 pr-4 text-right font-mono text-muted">
+                  {Math.round(p.all)}%
+                </td>
+                <td className="py-3 text-right font-mono text-bone">
+                  {Math.round(p.submitted)}%
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="max-w-measure space-y-4 text-base leading-relaxed text-muted">
+          <p>
+            People who went on to submit had more blockchain experience than
+            the field as a whole. Most of them still had never built on
+            Cardano, and one in four had never built on any chain.
+          </p>
+          <p className="text-sm">
+            We matched {MATCHED.n} registrants to the submission form by email
+            or GitHub handle, so this is a minimum: anyone who used different
+            details in each form is missed.
+          </p>
+        </div>
+      </div>
+
+      <SubHeading note={`${LANGS.n} answers · several allowed`}>Main languages</SubHeading>
+      <div className="grid gap-x-12 lg:grid-cols-2">
+        <BarList tone="quiet" rows={languages.slice(0, 7)} total={LANGS.n} max={languages[0].value} />
+        <BarList
+          tone="quiet"
+          rows={languages.slice(7)}
+          total={LANGS.n}
+          max={languages[0].value}
+          className="max-lg:border-t-0"
+        />
+      </div>
+      <p className="mt-4 max-w-measure text-sm leading-relaxed text-muted">
+        Few came in knowing Cardano&apos;s contract languages: {LANGS.answers.Aiken}{" "}
+        named Aiken and {LANGS.answers.Haskell} Haskell. cardano-init set every
+        project up with Aiken, and all {CHECKED} entries we checked kept it.
+      </p>
     </ReportSection>
   );
 }
@@ -1272,7 +1432,7 @@ function Closing() {
     <section className="relative isolate overflow-hidden bg-brand">
       <div className="mx-auto max-w-[1180px] px-6 py-24 lg:px-10 lg:py-32">
         <p className="label mb-6 !text-[rgba(17,29,37,0.7)]">
-          {formatCount(REGISTRATIONS)} registrations · {formatCount(ENTRIES)} entries ·{" "}
+          {formatCount(REGISTRATIONS)} people registered · {formatCount(ENTRIES)} entries ·{" "}
           {PEOPLE} people heard
         </p>
         <h2 className="max-w-[20ch] font-display text-display-sm text-ink md:text-display-md lg:text-display-lg">

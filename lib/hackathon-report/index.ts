@@ -18,6 +18,7 @@
 import stats from "./stats.json";
 import themes from "./themes.json";
 import quotes from "./quotes.json";
+import registrants from "./participants.json";
 
 export { stats };
 
@@ -118,3 +119,11 @@ export const percentOfPeople = (n: number) => Math.round((n / PEOPLE) * 100);
 export const PUSHES_BY_HOUR = Object.entries(stats.projects.pushes_by_hour)
   .map(([hour, pushes]) => ({ hour, pushes }))
   .sort((a, b) => a.hour.localeCompare(b.hour));
+
+/**
+ * Who signed up, from the Luma registration form: answered by the 1,000
+ * approved registrants before the event, in free text for experience and
+ * languages. It is self-reported and less reliable than stats.json; where the
+ * two disagree, stats.json wins.
+ */
+export const REGISTRANTS = registrants;

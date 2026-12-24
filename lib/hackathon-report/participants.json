@@ -1,0 +1,72 @@
+{
+  "source": "Luma registration answers from approved registrants, 18 Nov to 12 Dec 2026. Self-reported before the event; aggregates only.",
+  "sign_ups": 2935,
+  "approved": 1000,
+  "chains_built_on": {
+    "n": 1000,
+    "answers": {
+      "Ethereum / EVM chains": 393,
+      "None (new to blockchain)": 372,
+      "Solana": 326,
+      "Other": 204,
+      "Cardano": 197,
+      "Bitcoin": 101,
+      "Sui / Aptos": 84,
+      "Polkadot": 70,
+      "Cosmos": 29
+    }
+  },
+  "submitters_matched": {
+    "n": 294,
+    "note": "Approved registrants matched to the submission form by email or GitHub handle; a minimum.",
+    "percent": {
+      "never_built_on_cardano": {
+        "all": 80.3,
+        "submitted": 72.4
+      },
+      "new_to_blockchain": {
+        "all": 37.2,
+        "submitted": 24.1
+      },
+      "ethereum_evm": {
+        "all": 39.3,
+        "submitted": 51.4
+      },
+      "solana": {
+        "all": 32.6,
+        "submitted": 44.2
+      }
+    }
+  },
+  "years_experience": {
+    "n": 888,
+    "median": 3,
+    "buckets": {
+      "Under 1": 54,
+      "1–2": 255,
+      "3–5": 337,
+      "6–10": 146,
+      "11–20": 78,
+      "Over 20": 18
+    }
+  },
+  "languages": {
+    "n": 698,
+    "answers": {
+      "Python": 397,
+      "JavaScript / Node": 375,
+      "TypeScript": 313,
+      "Java": 139,
+      "Rust": 138,
+      "Solidity": 109,
+      "C# / .NET": 67,
+      "Go": 66,
+      "C++": 57,
+      "PHP": 57,
+      "C": 50,
+      "Aiken": 19,
+      "Kotlin": 17,
+      "Haskell": 11
+    }
+  }
+}
