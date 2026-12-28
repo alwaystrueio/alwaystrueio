@@ -115,7 +115,7 @@ export const BOUNTY_TERMS: TermsDocument = {
       id: "conflict-of-interest",
       heading: "CONFLICT OF INTEREST.",
       blocks: [
-        "Delta Lab designs bounty briefs for the Bounty Program and also maintains certain Cardano tools (including Mesh, Whisky and Vodka). Bounties relating to tools maintained by Delta Lab are adjudicated solely by IOG, not by Delta Lab. Delta Lab personnel are not eligible to receive rewards on those tools and receive no bounty allocation for direct work on them. This arrangement has been disclosed to participants to ensure transparency. If you have concerns about how a specific bounty was adjudicated, contact Sponsor at contact@alwaystrue.io.",
+        "Delta Lab designs bounty briefs for the Bounty Program and also maintains certain Cardano tools (including Mesh, Whisky and Vodka). Bounties relating to tools maintained by Delta Lab are adjudicated solely by IOG, not by Delta Lab. Delta Lab personnel are not eligible to receive rewards on those tools and receive no bounty allocation for direct work on them. This arrangement has been disclosed to participants to ensure transparency. If you have concerns about how a specific bounty was adjudicated, contact Sponsor at bounty@alwaystrue.io.",
       ],
     },
     {
@@ -177,7 +177,7 @@ export const BOUNTY_TERMS: TermsDocument = {
       id: "contact",
       heading: "CONTACT.",
       blocks: [
-        "For questions about the Bounty Program or these Rules, contact Sponsor at contact@alwaystrue.io.",
+        "For questions about the Bounty Program or these Rules, contact Sponsor at bounty@alwaystrue.io.",
       ],
     },
   ],
